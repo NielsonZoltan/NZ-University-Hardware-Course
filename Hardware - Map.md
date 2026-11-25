@@ -11,4 +11,4 @@ The path through the material, in learning order. Greyed links are topics not wr
 ## 2. EMC and shielding
 - [[Shield Can and Boundary Filtering]]
 
-See also: [[Sources and Reading]].
+See also: [[Sources and Reading]], [[Interactive Pages]], [SKILLS_CHECKLIST](SKILLS_CHECKLIST.md).

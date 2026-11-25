@@ -6,6 +6,9 @@ An NZ University course. Two halves that link to each other, plus flashcards:
   "My notes" section for your own words. Start at [[Hardware - Map]].
 - **Labs** (`labs/`): hands-on tasks.
 - **Flashcards** (`flashcards/`): Anki cards for what's worth memorising. See [flashcards/README.md](flashcards/README.md).
+- **Skills checklist** ([SKILLS_CHECKLIST.md](SKILLS_CHECKLIST.md)): levels with a test each, to see where you are.
+- **Interactive pages**: sliders and simulations for ideas that are easier to see than read, listed in
+  [[Interactive Pages]].
 
 ## Reading it
 The whole repo is an **Obsidian vault**: in Obsidian, *Open folder as vault* on this folder.
