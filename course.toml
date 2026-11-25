@@ -1,0 +1,3 @@
+name = "NZ Hardware"
+# deck_root = "NZ Hardware"        # Anki root deck (defaults to name)
+# flashcards = "flashcards"   # folder of *.toml card files

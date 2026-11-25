@@ -1,0 +1,10 @@
+# Obsidian
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
+
+# Anki .apkg builds
+anki-out/
+
+# Python
+__pycache__/
