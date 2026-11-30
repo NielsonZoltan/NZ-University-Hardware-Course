@@ -1,0 +1,40 @@
+deck = "1 Power::1.3 Power Switches"
+description = "MOSFET capacitances, gate charge, Coss and dead time, anti-parallel diodes. Notes: [[MOSFET Capacitances and Gate Charge]]"
+tags = ["power", "switching"]
+priority = 2
+
+[[card]]
+priority = 1
+front = "Ciss, Coss, Crss in terms of C_GS, C_GD, C_DS?"
+back = "Ciss = C_GS + C_GD; Coss = C_DS + C_GD; Crss = C_GD"
+extra = "Crss is the Miller capacitance, gate to drain."
+
+[[card]]
+priority = 1
+front = "Average gate-drive power of one MOSFET?"
+back = "P = Q_G × ΔV_GS × f_sw"
+extra = "IMZC140R011M2H: 130 nC × 18 V × 20 kHz ≈ 47 mW. Use Q_G, not Ciss × ΔV."
+
+[[card]]
+priority = 2
+front = "Why is Q_G bigger than Ciss × ΔV_GS?"
+back = "The Miller plateau: while the drain swings, the gate current charges C_GD through the whole drain voltage swing (Q_GD)."
+extra = "IMZC140R011M2H: Ciss × 18 V = 87 nC, Q_G = 130 nC, Q_GD = 34 nC."
+
+[[card]]
+priority = 2
+front = "Why not use the datasheet's Coss value for dead-time or loss estimates?"
+back = "Coss falls as V_DS rises; the listed value is at one high voltage. Use the effective C_o(tr) (timing) or C_o(er) / E_oss (energy)."
+extra = "IMZC140R011M2H: Coss 168 pF at 1000 V, C_o(tr) 368 pF over 0–1000 V."
+
+[[card]]
+priority = 2
+front = "Time for the load current to swing a half-bridge switch node during dead time?"
+back = "t ≈ 2 × Q_oss / I_load"
+extra = "Both FETs' Coss swing. 294 nC: 29 ns at 20 A, 290 ns at 2 A. Light load can outlast the dead time."
+
+[[card]]
+priority = 2
+front = "Anti-parallel SiC Schottky across a SiC MOSFET: what it gains, what it costs?"
+back = "Gains: dead-time current at ~1.4 V instead of the body diode's ~4 V. Costs: its capacitance adds to Coss (more turn-on loss, slower switch-node swing)."
+extra = "ASA050V170B5: Q_C 360 nC at 1200 V vs the FET's Q_oss 294 nC."

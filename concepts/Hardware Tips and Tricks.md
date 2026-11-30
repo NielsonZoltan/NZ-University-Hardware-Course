@@ -32,6 +32,9 @@ full note when there is one. Add the date and who it came from.
   RESET#. → [[Pull-up and Pull-down Resistors]] (MN-30, 2026-11-24 datasheet audit)
 - **Order inner copper weight from the currents.** 0.5 oz inner failed the N6's power nets; order 1 oz.
   → [[Trace Current Capacity]] (MN-34, 2026-11-24)
+- **Size a gate driver from Q_G, not Ciss.** Ciss × ΔV misses the Miller plateau: 87 nC vs 130 nC on our SiC FET.
+  Coss shrinks with voltage, so use the datasheet's effective C_o(tr) for dead-time swings.
+  → [[MOSFET Capacitances and Gate Charge]] (Landon, 2026-11-30)
 
 ## Pins and boot
 - **Never put a PWM or driver-enable on a pin the boot ROM drives.** The ROM toggles some pins as UART TX during serial

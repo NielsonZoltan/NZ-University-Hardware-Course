@@ -20,6 +20,7 @@ Getting clean, correct supplies to the chip.
 7. [[Schottky Diode Isolation]]: one-way reset from NRST to the flash
 8. [[ESD and TVS Protection]]: where a person or cable can touch
 9. [[Trace Current Capacity]]: IPC-2221B vs IPC-2152, IR drop
+10. [[MOSFET Capacitances and Gate Charge]]: Ciss / Coss / Crss, gate charge, anti-parallel diodes
 
 Lab: [[Lab 2 - LDO Heat and Supply Ripple]]
 
