@@ -1,0 +1,55 @@
+deck = "1 Power::1.1 Rails and Regulators"
+description = "Decoupling, LDO vs buck heat, sequencing, ferrites. Notes: [[Decoupling Capacitors]], [[LDO vs Buck - Heat and Efficiency]], [[Power Sequencing]], [[Ferrite Beads]]"
+tags = ["power"]
+priority = 2
+
+[[card]]
+priority = 1
+front = "Power dissipated in an LDO?"
+back = "P = (V_in − V_out) × I_out"
+extra = "Input current = output current, so the whole voltage drop becomes heat."
+
+[[card]]
+priority = 1
+front = "Junction temperature from power and θJA?"
+back = "T_J = T_A + P × θJA"
+
+[[card]]
+priority = 1
+front = "Buck input power from output power and efficiency η?"
+back = "P_in = P_out / η; loss = P_in − P_out"
+
+[[card]]
+front = "MONK-STM32N6 rev 1 +3V3 LDO worst case: 5 V → 3.3 V at 0.54 A. Watts, and the fix?"
+back = "≈ 0.92 W, over the 0.6 W limit at 85 °C (and over 500 mA). Fix: flash and VDDIO3 moved to +1V8_IO, a ferrite branch off the 3 A buck (MN-45c)."
+
+[[card]]
+front = "TPS745 (WSON-6 DRV) θJA, and the most it may burn at 85 °C ambient for T_J ≤ 125 °C?"
+back = "80.3 °C/W, so about 40 / 80.3 ≈ 0.5 W"
+extra = "SBVS326A 6.4, via MONK-STM32N6 RECHECK P-01."
+
+[[card]]
+priority = 1
+front = "MONK decoupling rule (Landon/Mik 2026-10-27)?"
+back = "Datasheet value where given; otherwise 0.1 µF X7R 0402 at every supply pin, one per pin, at the pin, own GND via. Bulk 2 × 10 µF per rail."
+
+[[card]]
+front = "Which MLCC dielectrics are allowed on MONK boards?"
+back = "X7R or C0G only. No X5R."
+extra = "Module Standard 9; X5R substitutes slipped in on F28386D rev 1 (Lessons D6)."
+
+[[card]]
+front = "Why does a 1 µF 6.3 V 0402 MLCC on 3.3 V give less than 1 µF?"
+back = "DC-bias derating: ceramic caps lose capacitance with DC voltage across them."
+
+[[card]]
+front = "STM32N6 sequencing rule for VDDA18AON vs VDD (AN5967 3.5)?"
+back = "VDDA18AON may lag VDD by ≤ 250 µs at power-up, and must stay ≤ VDD + 50 mV above 0.6 V."
+
+[[card]]
+front = "Why does the N6 +1V8_SMPS buck have a 100 k pull-down on EN?"
+back = "So it stays off while PWR_ON is undriven: the aux group comes up after PWR_ON."
+
+[[card]]
+front = "Two traps with a ferrite-bead pi filter?"
+back = "DC current lowers the bead's impedance; bead + caps can resonate (LC peaking) and amplify noise. Check the rail at bring-up."

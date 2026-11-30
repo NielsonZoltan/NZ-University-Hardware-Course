@@ -1,0 +1,34 @@
+deck = "4 Verification::4.1 Checks and Coupons"
+description = "Notes: [[ERC, DRC and Netlist Checks]], [[Daisy-Chain Test Coupons]]"
+tags = ["verification"]
+priority = 2
+
+[[card]]
+priority = 1
+front = "Does ERC 0 mean the schematic is connected as intended?"
+back = "No. Diff the netlist pin for pin against the plaintext schematic: a label collision once shorted two nets on an ERC-clean board."
+
+[[card]]
+front = "What does a PWR_FLAG tell KiCad ERC?"
+back = "That a net is driven, when its source is a connector or a passive (ferrite, inductor) rather than a power-output pin."
+
+[[card]]
+front = "Three steps before a MONK schematic sheet is done?"
+back = "ERC 0 errors, render reviewed by a person, netlist diff vs plaintext = 0."
+
+[[card]]
+front = "Why is crosstalk spacing not a DRC rule on MONK boards?"
+back = "It's a post-route study (MS-08): as live rules it made routing much harder and flooded DRC."
+
+[[card]]
+priority = 1
+front = "What does a single daisy chain detect, and what does it miss?"
+back = "Detects opens; misses shorts (a bridge just skips part of the chain)."
+
+[[card]]
+front = "How do interleaved chains catch shorts?"
+back = "Neighbouring balls are on different chains, so a bridge shows as continuity between chains that should be isolated."
+
+[[card]]
+front = "Andrew's resistor-ladder idea for a daisy-chain coupon?"
+back = "Binary-weighted resistors between ball groups: the change in end-to-end resistance tells exactly where a bridge is."

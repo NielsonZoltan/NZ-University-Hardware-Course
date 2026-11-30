@@ -1,0 +1,43 @@
+deck = "3 Assembly::3.1 Paste, Reflow and MSL"
+description = "Notes: [[Solder Paste and Stencils]], [[Reflow Soldering and Profiles]], [[Moisture Sensitivity Level]]"
+tags = ["assembly"]
+priority = 2
+
+[[card]]
+priority = 1
+front = "SAC305 composition and liquidus?"
+back = "Sn96.5 / Ag3.0 / Cu0.5; 217 °C (TS391SNL: melting point 217–220 °C)"
+
+[[card]]
+front = "Solder paste Type 4 powder size?"
+back = "20–38 µm"
+
+[[card]]
+priority = 1
+front = "Stencil area ratio for a round aperture, and the usual minimum?"
+back = "AR = d / (4t); ≥ 0.66 (general practice)"
+extra = "0.40 mm aperture in a 0.10 mm stencil gives AR = 1.0."
+
+[[card]]
+front = "TS391SNL stencil life?"
+back = "> 12 h at 20–50 % RH, > 4 h at 50–70 % RH (22–28 °C)."
+
+[[card]]
+front = "TS391SNL recommended profile landmarks?"
+back = "Soak 150–175 °C, liquidus 217 °C, peak ≈ 249 °C, about 270 s in all (a starting point)."
+
+[[card]]
+front = "Four zones of a reflow profile?"
+back = "Preheat/ramp, soak, reflow (above liquidus to peak), cool."
+
+[[card]]
+front = "MONK module reflow rules (Module Standard 9)?"
+back = "Reflowed twice (own build + onto carrier), peak 260 °C, SAC305. Buttons and oscillators allow 2 cycles, so no rework once on a carrier."
+
+[[card]]
+front = "TopLine BGA144 dummy: MSL and bake?"
+back = "MSL-3; bake 24 h at 125 °C before soldering."
+
+[[card]]
+front = "What is popcorning?"
+back = "Absorbed moisture turns to steam in reflow and cracks or delaminates the package."

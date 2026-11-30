@@ -1,0 +1,57 @@
+deck = "1 Power::1.2 Pins, Pulls and Protection"
+description = "I/O domains, pulls, Schottky reset, ESD, trace current. Notes: [[I-O Voltage Domains]], [[Pull-up and Pull-down Resistors]], [[Schottky Diode Isolation]], [[ESD and TVS Protection]], [[Trace Current Capacity]]"
+tags = ["power", "pins"]
+priority = 2
+
+[[card]]
+priority = 1
+front = "What sets a pin's logic-high level on a multi-bank MCU?"
+back = "Its bank's I/O supply (VDDIOx)."
+
+[[card]]
+front = "STM32N6 VDDIO3 at 1.8 V needs which two settings, and what's the danger?"
+back = "HSLV_VDDIO3 fuse (OTP124 bit 15) + PWR_SVMCR3.VDDIO3VRSEL = 1. Setting VRSEL with VDDIO3 at 3.3 V damages the device."
+extra = "RM0486 Rev 4 p.245 and p.395; MN-45."
+
+[[card]]
+front = "STM32N6 OSC_IN input level?"
+back = "1.8 V only (VDDA18AON domain). The oscillator runs from +1V8_AON (MN-20)."
+
+[[card]]
+priority = 1
+front = "What does an open-drain output need to make a logic high?"
+back = "A pull-up resistor. It can only pull low, so several can share one wire (wired-OR)."
+
+[[card]]
+front = "Why a 10 k pull-up on the flash CS#?"
+back = "Keeps the flash deselected while the MCU pins float in reset and boot."
+
+[[card]]
+front = "STM32N6 NRST external capacitance limit, and the cap used?"
+back = "≤ 10 nF total (module + carrier + probe); the module uses 2.2 nF (MN-30, DS14791 Table 72)."
+extra = "Above it, internal resets may not pull NRST low enough and the flash RESET# misses them."
+
+[[card]]
+front = "Rev 1 flash RESET#: how is it driven from NRST?"
+back = "Through a Schottky (D301 BAT54HT1G, cathode to NRST) with a 10 k pull-up (R303). NRST can pull RESET# low; the flash side can't pull NRST."
+
+[[card]]
+front = "Why a Schottky rather than a silicon diode for the reset link?"
+back = "Lower forward drop (about 0.3 V at low current), so RESET# low = NRST low + drop stays below the flash's V_IL."
+
+[[card]]
+front = "MONK ESD policy: where do TVS parts go, and where not?"
+back = "Where a person or cable can touch: debug header and VIN. None on the edge pads: the carrier protects its connectors, and TVS capacitance loads fast and ADC lines."
+
+[[card]]
+priority = 1
+front = "IPC-2221B trace current formula and constants?"
+back = "I = k × ΔT^0.44 × A^0.725 (A in mil², ΔT in °C); k = 0.048 outer, 0.024 inner."
+
+[[card]]
+front = "What did IPC-2152 find about inner traces?"
+back = "Inner traces are not worse than outer ones, and nearby planes cool traces a lot. IPC-2221B is very conservative inside."
+
+[[card]]
+front = "1 oz copper thickness?"
+back = "≈ 34.8 µm (≈ 1.37 mil)"

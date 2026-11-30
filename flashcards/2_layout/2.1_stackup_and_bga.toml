@@ -1,0 +1,33 @@
+deck = "2 Layout::2.1 Stack-up and BGA Escape"
+description = "Notes: [[PCB Stack-up]], [[BGA Fan-out and Escape Routing]], [[Castellated Modules]]"
+tags = ["layout"]
+priority = 2
+
+[[card]]
+front = "MONK-STM32N6 6-layer stack-up, L1 to L6?"
+back = "L1 GND + stubs; L2 fast signals; L3 GND + slow signals; L4 power trees; L5 slow + analog; L6 GND (masked)."
+
+[[card]]
+front = "Core vs prepreg?"
+back = "Core: rigid cured dielectric with copper on both sides. Prepreg: uncured resin and glass that glues the stack together."
+
+[[card]]
+priority = 1
+front = "BGA via-gap budget: 0.8 mm pitch, 0.45 mm vias, 0.125 mm clearance. Traces per gap?"
+back = "Gap = 0.35 mm = 0.10 trace + 2 × 0.125, so one 0.10 mm trace per gap, zero margin."
+
+[[card]]
+front = "Why must escape lines leave a BGA at right angles to its edge?"
+back = "A run along a row inside the field uses a gap in every column and walls off the balls behind it."
+
+[[card]]
+front = "Two escape lines cross on one layer: which one hops?"
+back = "The digital one (2 vias, outside the BGA). Analog never hops."
+
+[[card]]
+front = "MONK castellation drill and pad (MS-09), and why?"
+back = "0.7 mm drill, 1.1 mm pad, 1.27 mm pitch: 1.27 mm header pins (0.57 mm across corners) jam at 0.6 mm."
+
+[[card]]
+front = "Which board finish do MONK castellations need at JLCPCB, and why?"
+back = "ENIG: JLCPCB plates castellated edges on ENIG only."

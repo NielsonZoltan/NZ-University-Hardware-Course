@@ -1,0 +1,39 @@
+deck = "2 Layout::2.2 Signal Integrity"
+description = "Notes: [[Controlled Impedance]], [[Differential Pairs]], [[Length Matching]], [[Series Termination]]"
+tags = ["layout", "signal-integrity"]
+priority = 2
+
+[[card]]
+priority = 1
+front = "Signal speed on FR-4 (Dk ≈ 4.1)?"
+back = "≈ c / √Dk ≈ 15 cm/ns (about 7 ps per mm)"
+
+[[card]]
+front = "Three things that set a trace's characteristic impedance?"
+back = "Width, height above the reference plane, dielectric Dk (and microstrip vs stripline)."
+
+[[card]]
+front = "AN5967 14.4 fast-bus rules (applied to XSPI and RMII)?"
+back = "50 Ω ± 10 %, < 120 mm, clock matched to data within ±10 mm, no vias or serpentines on clocks."
+
+[[card]]
+front = "Rev 1 XSPI length rules (ST DK MB1939)?"
+back = "DQS, IO0–IO7 and CLK within 1.27 mm (50 mil) incl. package length; NCS within ±19 mm (750 mil) of CLK; 45–55 Ω."
+
+[[card]]
+priority = 1
+front = "USB 2.0 differential impedance?"
+back = "90 Ω"
+
+[[card]]
+front = "N6 USB pair routing rules (Layout Guide 3.8)?"
+back = "90 Ω differential, matched within the pair, few vias, solid GND, pairs ≥ 3× trace width apart and away from XSPI."
+
+[[card]]
+priority = 1
+front = "Where does a series termination resistor go?"
+back = "At the driver. Driver impedance + R ≈ Z0 absorbs the reflection when it returns."
+
+[[card]]
+front = "Why is R305 33 Ω on the N6 XSPI_CLK?"
+back = "DS14791 Table 93 note 3: the 200 MHz DTR timing figures assume 33 Ω on CLK."
