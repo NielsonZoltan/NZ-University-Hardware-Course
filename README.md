@@ -22,3 +22,11 @@ The whole repo is an **Obsidian vault**: in Obsidian, *Open folder as vault* on 
 Shared NZ University tools are a git submodule at `tools/nzu`
 ([NZ-University-Tools](https://github.com/NielsonZoltan/NZ-University-Tools)). After cloning:
 `git submodule update --init`.
+
+## License
+
+- **Code** (C sources, scripts, and everything under `tools/`) is under the [MIT License](LICENSE).
+- **Notes and course material** (concept notes, labs, flashcards, READMEs and other text) are under
+  [CC BY 4.0](LICENSE-docs). You may share and adapt them, including commercially, if you credit
+  NZ University (Nielson Zoltan) and link back to this repository.
+- `tools/nzu` is a separate repository ([NZ-University-Tools](https://github.com/NielsonZoltan/NZ-University-Tools)) under its own MIT License.
