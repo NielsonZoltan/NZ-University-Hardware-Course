@@ -35,7 +35,7 @@ cool a trace a lot. So IPC-2221B is very conservative for inner layers.
 - **`infra/tools/current_check.py`** implements the formula above with k = 0.048 / 0.024, adds an "IPC-2152-ish" column
   that uses the outer k for inner tracks too (a suggestion, Claude 2026-11-24, from IPC-2152's stated finding, not its
   charts), computes IR drop and via count. Pass/fail is the 2221B column unless a decision accepts the other.
-  Via rule of thumb shown in the report: "1 A per 0.3 mm drill" (a suggestion, not from a standard).
+  Via rule of thumb shown in the report: "1 A per 0.3 mm drill" (a suggestion, not from a standard). Worked out in [[Vias - Plating, Current and Cost]]: a 0.30 mm hole with 18 µm plating is ≈ 0.7 A at a 10 °C rise by the inner-layer formula (≈ 1 A at 20 °C).
 - **MN-34 (approved 2026-11-24):** at the DS14791 worst-case currents (VDDCORE 1.10 A, +1V8_SMPS 0.76 A), short
   0.5 mm inner pieces in the BGA escape fail 2221B (1 oz inner, ΔT 10 °C) but pass the 2152-style reading. Accepted:
   the currents are datasheet maxima and the drops are small (VDDCORE 9.7 mV = 1.2 % of 0.81 V; +1V8_SMPS 30.5 mV).
@@ -48,6 +48,7 @@ cool a trace a lot. So IPC-2221B is very conservative for inner layers.
 - [[PCB Stack-up]]: copper weight per layer
 - [[BGA Fan-out and Escape Routing]]: why power traces neck down
 - [[LDO vs Buck - Heat and Efficiency]]: the currents come from the budget
+- [[Vias - Plating, Current and Cost]]: current through a via barrel
 
 ## Check yourself
 - Write the IPC-2221B formula and say what each term is, with units.

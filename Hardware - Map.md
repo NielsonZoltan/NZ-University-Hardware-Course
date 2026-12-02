@@ -28,12 +28,13 @@ Lab: [[Lab 2 - LDO Heat and Supply Ripple]]
 Turning the schematic into copper that works at speed.
 1. [[PCB Stack-up]]: what each layer carries
 2. [[BGA Fan-out and Escape Routing]]: dog-bones and the one-trace-per-gap budget
-3. [[Controlled Impedance]]: when a trace becomes a transmission line
-4. [[Differential Pairs]]: USB at 90 Ω
-5. [[Length Matching]]: the XSPI 1.27 mm rule
-6. [[Series Termination]]: the 33 Ω on the flash clock
-7. [[Castellated Modules]]: the MONK edge
-8. [[Shield Can and Boundary Filtering]]: EMC at the module level
+3. [[Vias - Plating, Current and Cost]]: drill then plate, the barrel carries the current, hole-size pricing
+4. [[Controlled Impedance]]: when a trace becomes a transmission line
+5. [[Differential Pairs]]: USB at 90 Ω
+6. [[Length Matching]]: the XSPI 1.27 mm rule
+7. [[Series Termination]]: the 33 Ω on the flash clock
+8. [[Castellated Modules]]: the MONK edge
+9. [[Shield Can and Boundary Filtering]]: EMC at the module level
 
 ## 3. Assembly
 Building BGA boards in-house.

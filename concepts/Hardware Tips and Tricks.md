@@ -50,6 +50,10 @@ full note when there is one. Add the date and who it came from.
 - **Crosstalk spacing is a post-route study, not a DRC rule.** As live rules they made routing much harder and flooded
   DRC. (Landon, 2026-11-23; MS-08)
 - **A stack-up change and its layout guide go in the same commit.** (MONK-F28386D rev 1 lessons, L1)
+- **Via current is the hole, not the pad.** The plated barrel carries it; a bigger diameter adds nothing. Bigger hole
+  or more vias in parallel. → [[Vias - Plating, Current and Cost]] (2026-12-02)
+- **Check the fab's quote form, not its help text, for price thresholds.** JLCPCB's help says 0.2 mm via holes are free
+  at ≥ 0.45 mm diameter; the form charged ~$51 for them. → [[Vias - Plating, Current and Cost]] (MS-11)
 
 ## Verification
 - **ERC 0 isn't "connected as intended".** Diff the netlist against a written plaintext schematic, pin for pin.

@@ -1,5 +1,5 @@
 deck = "2 Layout::2.1 Stack-up and BGA Escape"
-description = "Notes: [[PCB Stack-up]], [[BGA Fan-out and Escape Routing]], [[Castellated Modules]]"
+description = "Notes: [[PCB Stack-up]], [[BGA Fan-out and Escape Routing]], [[Vias - Plating, Current and Cost]], [[Castellated Modules]]"
 tags = ["layout"]
 priority = 2
 
@@ -31,3 +31,26 @@ back = "0.7 mm drill, 1.1 mm pad, 1.27 mm pitch: 1.27 mm header pins (0.57 mm ac
 [[card]]
 front = "Which board finish do MONK castellations need at JLCPCB, and why?"
 back = "ENIG: JLCPCB plates castellated edges on ENIG only."
+
+[[card]]
+priority = 1
+front = "Plated through-hole via: order of the fab steps?"
+back = "Laminate, drill, desmear, electroless copper seed, electroplate. The plating on the hole wall (barrel) joins the layers."
+
+[[card]]
+priority = 1
+front = "Which part of a via carries current between layers, and how do you get more capacity?"
+back = "The plated barrel: cross-section ≈ π × hole × plating. Bigger hole or more vias in parallel; a bigger pad/diameter adds nothing."
+
+[[card]]
+front = "0.30 mm via hole, 18 µm plating, 1.6 mm board: resistance and rough current?"
+back = "≈ 0.017 mm², ≈ 1.6 mΩ; ≈ 0.7 A at 10 °C rise by the conservative inner-layer IPC-2221B formula (≈ 1 A at 20 °C)."
+
+[[card]]
+front = "Via aspect ratio, and why fabs charge more for small holes?"
+back = "Board thickness ÷ hole. Narrow deep holes plate thinner in the middle: 1.6/0.20 = 8:1 vs 1.6/0.30 ≈ 5.3:1."
+
+[[card]]
+front = "JLCPCB: smallest via hole with no surcharge (MS-11)?"
+back = "0.30 mm hole with ≥ 0.40 mm diameter. Any smaller hole on the order form adds a via fee + Kelvin test + plugging (~$51)."
+
