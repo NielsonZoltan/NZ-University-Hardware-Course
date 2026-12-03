@@ -1,5 +1,5 @@
 deck = "1 Power::1.3 Power Switches"
-description = "MOSFET capacitances, gate charge, Coss and dead time, anti-parallel diodes. Notes: [[MOSFET Capacitances and Gate Charge]]"
+description = "MOSFET capacitances, gate charge, Coss and dead time, anti-parallel diodes. Notes: [[MOSFET Capacitances and Gate Charge]], [[Kelvin Connections]]"
 tags = ["power", "switching"]
 priority = 2
 
@@ -38,3 +38,22 @@ priority = 2
 front = "Anti-parallel SiC Schottky across a SiC MOSFET: what it gains, what it costs?"
 back = "Gains: dead-time current at ~1.4 V instead of the body diode's ~4 V. Costs: its capacitance adds to Coss (more turn-on loss, slower switch-node swing)."
 extra = "ASA050V170B5: Q_C 360 nC at 1200 V vs the FET's Q_oss 294 nC."
+
+[[card]]
+priority = 1
+front = "What is a Kelvin connection?"
+back = "A separate, current-free sense or return wire joined right at the device pin, so the power path's I·R and L·di/dt drops stay out of the small signal's loop."
+
+[[card]]
+priority = 1
+front = "Why does a TO-247-4 (Kelvin source) FET switch faster than TO-247-3?"
+back = "The gate driver returns to the Kelvin source pin, so L·di/dt in the power source lead no longer subtracts from the gate drive."
+
+[[card]]
+front = "50 A switched in 20 ns through 5 nH of shared source lead: volts fighting the gate?"
+back = "L·di/dt = 5 nH × 2.5 A/ns = 12.5 V."
+
+[[card]]
+front = "Shunt sensing, Kelvin style?"
+back = "Sense pair from the shunt's own inner pads (or a 4-terminal shunt), routed as a tight pair to the ADC; never share copper with the power path."
+
