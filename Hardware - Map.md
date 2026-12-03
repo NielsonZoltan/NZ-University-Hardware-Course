@@ -21,6 +21,7 @@ Getting clean, correct supplies to the chip.
 8. [[ESD and TVS Protection]]: where a person or cable can touch
 9. [[Trace Current Capacity]]: IPC-2221B vs IPC-2152, IR drop
 10. [[MOSFET Capacitances and Gate Charge]]: Ciss / Coss / Crss, gate charge, anti-parallel diodes
+11. [[Kelvin Connections]]: Kelvin source, 4-wire shunt sensing, single-point ground join
 
 Lab: [[Lab 2 - LDO Heat and Supply Ripple]]
 

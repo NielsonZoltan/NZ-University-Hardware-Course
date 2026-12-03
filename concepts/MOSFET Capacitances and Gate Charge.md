@@ -71,6 +71,7 @@ gate-loop inductance matters.
 - Gate drivers: NCV51563 per FET; dead-time resistor RDT sets 10 ns/kΩ (carrier O-02, still open).
 
 ## Related
+- [[Kelvin Connections]]: keeping the gate loop free of load current (TO-247-4)
 - [[Decoupling Capacitors]] (the gate driver's supply caps deliver the Q_G pulses)
 - [[Schottky Diode Isolation]] (the same diode physics: low forward drop, no stored charge, but capacitance)
 - Motor Control course: Gate Drivers, Dead Time, Switching Loss, Inverter Leg
