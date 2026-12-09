@@ -3,7 +3,7 @@ tags: [index, sources]
 ---
 # Sources and Reading
 
-Our own documents first, then vendor documents. Repo paths are inside `Documents/Motor-Control/MONK-STM32N6-VFBGA178`
+Our own documents first, then vendor documents. Repo paths are inside `Documents/MONK/MONK-STM32N6-VFBGA178`
 unless stated. Vendor PDFs are in the NZ Datasheets store (SharePoint `NZ-Engineering - Documents/Datasheets`).
 
 | Source | What it gives | Notes |
