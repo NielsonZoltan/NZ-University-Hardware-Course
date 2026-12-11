@@ -3,7 +3,7 @@
 ## What this is
 - Open course in electronics and PCB design: Obsidian vault (concept notes, labs, flashcards); part of NZ University. Details: README.md.
 - Owner who approves changes: <!-- TODO -->
-- CUI: <!-- TODO owner: none, or what must not leave the repo --> Public repo (MIT code, CC BY 4.0 notes).
+- CUI: none. Public repo (MIT code, CC BY 4.0 notes).
 
 ## Where things are
 - `labs/`: hands-on labs. `SKILLS_CHECKLIST.md`: levels with a test each. Entry note: `Hardware - Map.md`.
