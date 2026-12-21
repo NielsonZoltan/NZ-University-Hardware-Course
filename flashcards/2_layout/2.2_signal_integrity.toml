@@ -28,7 +28,7 @@ back = "DQS, IO0–IO7 and CLK within 1.27 mm (50 mil) incl. package length; NCS
 
 [[card]]
 guid = "Pfs6C2O7qT"  # permanent Anki ID: don't edit or copy
-priority = 1
+priority = 3
 front = "USB 2.0 differential impedance?"
 back = "90 Ω"
 

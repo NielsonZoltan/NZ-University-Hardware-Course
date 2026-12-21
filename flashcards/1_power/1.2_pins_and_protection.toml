@@ -53,21 +53,25 @@ back = "Lower forward drop (about 0.3 V at low current), so RESET# low = NRST lo
 
 [[card]]
 guid = "LW=-CbYZf>"  # permanent Anki ID: don't edit or copy
-front = "MONK ESD policy: where do TVS parts go, and where not?"
-back = "Where a person or cable can touch: debug header and VIN. None on the edge pads: the carrier protects its connectors, and TVS capacitance loads fast and ADC lines."
+front = "Where do ESD protection parts (TVS) belong, and what can they harm?"
+back = "Right at connectors and anything a person or cable can touch, before the trace reaches the chip. Their capacitance loads fast and ADC lines, so pick low-capacitance ones there."
+extra = "MONK modules: TVS on the debug header and VIN only; the carrier protects its own connectors."
 
 [[card]]
 guid = "to&(M$:7#N"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "IPC-2221B trace current formula and constants?"
-back = "I = k × ΔT^0.44 × A^0.725 (A in mil², ΔT in °C); k = 0.048 outer, 0.024 inner."
+front = "A trace runs too hot at its current. What helps, and why doesn't twice the width carry twice the current?"
+back = "Wider or thicker copper, a nearby plane to spread the heat, or sharing the current across layers. Doubling the copper area carries only about 1.65× the current for the same temperature rise."
+extra = "IPC-2221B: I = k × ΔT^0.44 × A^0.725 (A in mil², ΔT in °C), k = 0.048 outer, 0.024 inner. Look it up or use a calculator."
 
 [[card]]
+priority = 3
 guid = "pnd%Wn8jS;"  # permanent Anki ID: don't edit or copy
 front = "What did IPC-2152 find about inner traces?"
 back = "Inner traces are not worse than outer ones, and nearby planes cool traces a lot. IPC-2221B is very conservative inside."
 
 [[card]]
+priority = 3
 guid = "I:pH.sm+Sf"  # permanent Anki ID: don't edit or copy
 front = "1 oz copper thickness?"
 back = "≈ 34.8 µm (≈ 1.37 mil)"

@@ -38,6 +38,7 @@ front = "How do interleaved chains catch shorts?"
 back = "Neighbouring balls are on different chains, so a bridge shows as continuity between chains that should be isolated."
 
 [[card]]
+priority = 3
 guid = "Q5Gw=Q@-x7"  # permanent Anki ID: don't edit or copy
 front = "Andrew's resistor-ladder idea for a daisy-chain coupon?"
 back = "Binary-weighted resistors between ball groups: the change in end-to-end resistance tells exactly where a bridge is."

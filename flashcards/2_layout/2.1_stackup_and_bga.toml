@@ -26,6 +26,7 @@ front = "Why must escape lines leave a BGA at right angles to its edge?"
 back = "A run along a row inside the field uses a gap in every column and walls off the balls behind it."
 
 [[card]]
+priority = 3
 guid = "uaAudR;tvQ"  # permanent Anki ID: don't edit or copy
 front = "Two escape lines cross on one layer: which one hops?"
 back = "The digital one (2 vias, outside the BGA). Analog never hops."
@@ -55,6 +56,7 @@ front = "Which part of a via carries current between layers, and how do you get 
 back = "The plated barrel: cross-section ≈ π × hole × plating. Bigger hole or more vias in parallel; a bigger pad/diameter adds nothing."
 
 [[card]]
+priority = 3
 guid = "wPwLs$R4GL"  # permanent Anki ID: don't edit or copy
 front = "0.30 mm via hole, 18 µm plating, 1.6 mm board: resistance and rough current?"
 back = "≈ 0.017 mm², ≈ 1.6 mΩ; ≈ 0.7 A at 10 °C rise by the conservative inner-layer IPC-2221B formula (≈ 1 A at 20 °C)."
