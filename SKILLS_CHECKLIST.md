@@ -1,7 +1,8 @@
 # Skills Checklist: NZ Hardware
 
-Use this to find out where you are, and to see what "done" looks like. Tick a box only when you can do it
-**without AI or looking it up**: you can't review work you couldn't have done yourself.
+Use this to find out where you are, and to see what "done" looks like. **Take a level's test first. If you
+pass, skip that level's list.** Do the reasoning without AI, because you can't review work you
+couldn't have done yourself. Looking up exact values (register bits, limits, syntax) in a datasheet or manual is fine.
 
 Each level has a **test**. Pass the test and you're at that level.
 
@@ -34,9 +35,9 @@ You can draw a correct support circuit for a part from its datasheet.
 - [ ] Use PWR_FLAG correctly and explain when one would hide a real fault
 - [ ] Check a sheet: ERC 0, render reviewed, netlist diff 0
 
-**Test:** without notes, draw the rev 1 flash support circuit (CS#, RESET# from NRST, INT#, decoupling) with values
+**Test:** with the datasheets but not the schematic, draw the rev 1 flash support circuit (CS#, RESET# from NRST, INT#, decoupling) with values
 and a one-line reason for each part. Pass = matches MN-41 / MN-45 except for parts you justify differently, and you
-can name the NRST capacitance limit and why it matters.
+can find the NRST capacitance limit and explain why it matters.
 
 ---
 

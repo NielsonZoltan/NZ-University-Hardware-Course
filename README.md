@@ -28,6 +28,11 @@ An NZ University course. Two halves that link to each other, plus flashcards:
    so GitHub and any editor can read it too.
 3. Optional: load the flashcards into Anki (see [flashcards/README.md](flashcards/README.md)).
 
+## Learn with the AI teacher
+Open the course in [Claude Code](https://claude.com/claude-code) and ask it to teach or test you. It starts with the
+tests, so you skip what you can already do. Your progress goes in [`my-notes/`](my-notes/), never in the
+course files, so pulling course updates doesn't conflict.
+
 ## Writing notes
 - New concept: copy `_templates/Concept.md` (Obsidian: *Insert template*) into `concepts/`.
 - Cite sources by document number and section.
