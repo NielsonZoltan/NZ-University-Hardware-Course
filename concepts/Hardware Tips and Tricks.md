@@ -25,7 +25,7 @@ full note when there is one. Add the date and who it came from.
   → [[Decoupling Capacitors]] (MONK-F28386D rev 1 lessons, D6)
 
 ## Power
-- **Count the LDO's heat, not just its current.** Power in an LDO = (V_in − V_out) × I. A 500 mA part in a 2×2 mm
+- **Count the LDO's heat, not just its current.** Power in an LDO ≈ (V_in − V_out) × I. A 500 mA part in a 2×2 mm
   package can overheat long before 500 mA. → [[LDO vs Buck - Heat and Efficiency]] (MONK-STM32N6 rev 1 +3V3 budget,
   2026-11-25)
 - **Keep the reset net's capacitance small.** STM32N6 NRST: ≤ 10 nF total, or internal resets don't reach the flash's

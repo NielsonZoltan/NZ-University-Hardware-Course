@@ -4,40 +4,55 @@ tags = ["assembly"]
 priority = 2
 
 [[card]]
+guid = "cK111pjceG"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "SAC305 composition and liquidus?"
-back = "Sn96.5 / Ag3.0 / Cu0.5; 217 °C (TS391SNL: melting point 217–220 °C)"
+front = "Why must a solder joint peak well above the solder's melting point, but not too far above?"
+back = "Every joint has to melt fully and wet, including the slow-heating ones under big parts. Too hot, or too long, damages parts, flux and the board."
+extra = "SAC305 melts from 217 °C to about 220 °C; a typical paste profile peaks near 250 °C. Take the numbers from the paste's datasheet."
 
 [[card]]
+priority = 3
+guid = "AYEPPM_&o]"  # permanent Anki ID: don't edit or copy
 front = "Solder paste Type 4 powder size?"
 back = "20–38 µm"
 
 [[card]]
+guid = "PlY_X}TXC*"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "Stencil area ratio for a round aperture, and the usual minimum?"
-back = "AR = d / (4t); ≥ 0.66 (general practice)"
-extra = "0.40 mm aperture in a 0.10 mm stencil gives AR = 1.0."
+front = "Why does paste stay stuck in a small stencil opening, and what do you change?"
+back = "The paste grips the opening's walls as well as the pad. If there's too much wall for the pad area, it doesn't release. Use a thinner stencil or a bigger opening."
+extra = "Area ratio = opening area / wall area = d / (4t) for a round one. Aim for ≥ 0.66 (general practice)."
 
 [[card]]
+guid = "A{xYk9LLS("  # permanent Anki ID: don't edit or copy
+priority = 3
 front = "TS391SNL stencil life?"
 back = "> 12 h at 20–50 % RH, > 4 h at 50–70 % RH (22–28 °C)."
 
 [[card]]
+guid = "jE.Aa~SrX("  # permanent Anki ID: don't edit or copy
+priority = 3
 front = "TS391SNL recommended profile landmarks?"
-back = "Soak 150–175 °C, liquidus 217 °C, peak ≈ 249 °C, about 270 s in all (a starting point)."
+back = "Soak 150–175 °C, melting line at 217 °C, peak ≈ 249 °C, about 270 s in all (a starting point)."
 
 [[card]]
+guid = "jO^>PBt/M{"  # permanent Anki ID: don't edit or copy
 front = "Four zones of a reflow profile?"
 back = "Preheat/ramp, soak, reflow (above liquidus to peak), cool."
 
 [[card]]
+guid = "dqEIas3_3?"  # permanent Anki ID: don't edit or copy
+priority = 3
 front = "MONK module reflow rules (Module Standard 9)?"
 back = "Reflowed twice (own build + onto carrier), peak 260 °C, SAC305. Buttons and oscillators allow 2 cycles, so no rework once on a carrier."
 
 [[card]]
+guid = "Js^(?t6f;."  # permanent Anki ID: don't edit or copy
+priority = 3
 front = "TopLine BGA144 dummy: MSL and bake?"
 back = "MSL-3; bake 24 h at 125 °C before soldering."
 
 [[card]]
+guid = "Epx~o.>dK3"  # permanent Anki ID: don't edit or copy
 front = "What is popcorning?"
 back = "Absorbed moisture turns to steam in reflow and cracks or delaminates the package."

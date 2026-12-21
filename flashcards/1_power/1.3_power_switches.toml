@@ -4,56 +4,66 @@ tags = ["power", "switching"]
 priority = 2
 
 [[card]]
+guid = "pi[>To$4u>"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Ciss, Coss, Crss in terms of C_GS, C_GD, C_DS?"
 back = "Ciss = C_GS + C_GD; Coss = C_DS + C_GD; Crss = C_GD"
 extra = "Crss is the Miller capacitance, gate to drain."
 
 [[card]]
+guid = "cz1hDVbaT6"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Average gate-drive power of one MOSFET?"
 back = "P = Q_G × ΔV_GS × f_sw"
 extra = "IMZC140R011M2H: 130 nC × 18 V × 20 kHz ≈ 47 mW. Use Q_G, not Ciss × ΔV."
 
 [[card]]
+guid = "u$/jy4&/dX"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Why is Q_G bigger than Ciss × ΔV_GS?"
 back = "The Miller plateau: while the drain swings, the gate current charges C_GD through the whole drain voltage swing (Q_GD)."
 extra = "IMZC140R011M2H: Ciss × 18 V = 87 nC, Q_G = 130 nC, Q_GD = 34 nC."
 
 [[card]]
+guid = "GhaJ(-@?^C"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Why not use the datasheet's Coss value for dead-time or loss estimates?"
 back = "Coss falls as V_DS rises; the listed value is at one high voltage. Use the effective C_o(tr) (timing) or C_o(er) / E_oss (energy)."
 extra = "IMZC140R011M2H: Coss 168 pF at 1000 V, C_o(tr) 368 pF over 0–1000 V."
 
 [[card]]
+guid = "klGu<Rgf31"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Time for the load current to swing a half-bridge switch node during dead time?"
 back = "t ≈ 2 × Q_oss / I_load"
 extra = "Both FETs' Coss swing. 294 nC: 29 ns at 20 A, 290 ns at 2 A. Light load can outlast the dead time."
 
 [[card]]
+guid = "wMyYh.]|qo"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Anti-parallel SiC Schottky across a SiC MOSFET: what it gains, what it costs?"
 back = "Gains: dead-time current at ~1.4 V instead of the body diode's ~4 V. Costs: its capacitance adds to Coss (more turn-on loss, slower switch-node swing)."
 extra = "ASA050V170B5: Q_C 360 nC at 1200 V vs the FET's Q_oss 294 nC."
 
 [[card]]
+guid = "v6f@xf+`+T"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "What is a Kelvin connection?"
 back = "A separate, current-free sense or return wire joined right at the device pin, so the power path's I·R and L·di/dt drops stay out of the small signal's loop."
 
 [[card]]
+guid = "wd*L.y/Z;~"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Why does a TO-247-4 (Kelvin source) FET switch faster than TO-247-3?"
 back = "The gate driver returns to the Kelvin source pin, so L·di/dt in the power source lead no longer subtracts from the gate drive."
 
 [[card]]
+guid = "k_K8Z(+yyG"  # permanent Anki ID: don't edit or copy
 front = "50 A switched in 20 ns through 5 nH of shared source lead: volts fighting the gate?"
 back = "L·di/dt = 5 nH × 2.5 A/ns = 12.5 V."
 
 [[card]]
+guid = "iG?>[Kt$-^"  # permanent Anki ID: don't edit or copy
 front = "Shunt sensing, Kelvin style?"
 back = "Sense pair from the shunt's own inner pads (or a 4-terminal shunt), routed as a tight pair to the ADC; never share copper with the power path."
 
