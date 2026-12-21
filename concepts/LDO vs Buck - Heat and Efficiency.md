@@ -8,9 +8,12 @@ status: seed
 Two common ways to make a lower voltage from a higher one:
 
 - **LDO** (low-dropout linear regulator): a transistor that acts like a variable resistor. It drops the extra voltage
-  across itself and turns it into heat. The input current equals the output current, so:
+  across itself and turns it into heat. The input current is the output current plus a small **ground current** I_GND that
+  runs the LDO itself, so:
 
-  $$P_{\text{LDO}} = (V_{in} - V_{out}) \times I_{out}$$
+  $$P_{\text{LDO}} = (V_{in} - V_{out}) \times I_{out} + V_{in} \times I_{GND} \approx (V_{in} - V_{out}) \times I_{out}$$
+
+  The short form is fine when I_GND is tiny next to I_out. Check it at light load.
 
   It's quiet (no switching), small and cheap. It's inefficient when V_in is far above V_out.
 - **Buck** (step-down switching regulator): a switch chops the input on and off fast, and an inductor and capacitor

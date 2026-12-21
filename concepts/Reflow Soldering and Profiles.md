@@ -32,7 +32,8 @@ board, burnt flux. BGA joints can't be inspected by eye, so the profile has to b
 ## In our designs
 - **Paste profile** (TS391SNL250 Rev 1.2, p.2, "Recommended Profile ... designed as a starting point for process
   optimization"): the chart marks 150 °C and 175 °C (soak), **217 °C (liquidus)** and a **249 °C peak**, on a time axis
-  to about 270 s. Melting point 217–220 °C (p.1).
+  to about 270 s. Melting point 217–220 °C (p.1): SAC305 starts
+  to melt at 217 °C (solidus) and is fully melted by about 220 °C (true liquidus). The chart labels 217 °C "liquidus".
 - **Modules are reflowed twice** (Module Standard 9): their own assembly, then onto the carrier. Peak 260 °C, SAC305 on
   the module. The PTS810 button and the ECS oscillator allow **2 cycles**, so no reflow rework once a module is on a
   carrier (Lessons D8).
