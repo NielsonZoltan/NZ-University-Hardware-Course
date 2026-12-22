@@ -51,5 +51,9 @@ Proving the design and the build before trusting them.
 1. [[ERC, DRC and Netlist Checks]]: ERC 0 isn't "connected as intended"
 2. [[Daisy-Chain Test Coupons]]: opens vs shorts without X-ray
 
+## Elective
+
+- [[Elective - Shenzhen Sourcing and Supplier Mandarin]] — quote a small BOM, review a substitution, and plan sample inspection.
+
 See also: [[Sources and Reading]], [[Interactive Pages]], [SKILLS_CHECKLIST](SKILLS_CHECKLIST.md),
 [labs](labs/README.md), [flashcards](flashcards/README.md).

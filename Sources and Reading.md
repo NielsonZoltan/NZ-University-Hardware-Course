@@ -3,7 +3,7 @@ tags: [index, sources]
 ---
 # Sources and Reading
 
-Vendor documents and standards the notes cite. Examples from our own boards are written up in general terms.
+Vendor documents, standards, and guides the notes cite. Examples from our own boards are written up in general terms.
 
 | Source | What it gives | Notes |
 |---|---|---|
@@ -25,3 +25,7 @@ Vendor documents and standards the notes cite. Examples from our own boards are 
 | [IPC, The Value of IPC-2152](https://www.ipc.org/system/files/technical_resource/E7%26S22_03.pdf) | Stack-up factors in conductor temperature rise | [[Trace Current Capacity]] |
 | [JLCPCB quote form](https://cart.jlcpcb.com/quote) | Order-specific via and finish options | [[Vias - Plating, Current and Cost]], [[Castellated Modules]] |
 | [KiCad PCB Editor manual, Custom Design Rules](https://docs.kicad.org/master/en/pcbnew/pcbnew.html#custom_design_rules) | Targeted clearance rules | [[ERC, DRC and Netlist Checks]] |
+| Andrew “bunnie” Huang, [*The Essential Guide to Electronics in Shenzhen*](https://bunniefoo.com/bunnie/essential/essential-guide-shenzhen-web.pdf), 2016 web edition, pp. 10–11, 38, and “Sealing the Deal” | Point-to-translate approach, mechanical drawings for connectors, and supplier communication | [[Elective - Shenzhen Sourcing and Supplier Mandarin]] |
+| Naomi Wu, 2024 [*The New Essential Guide to Electronics in Shenzhen*](https://www.crowdsupply.com/machinery-enchantress/the-new-essential-guide-to-electronics-in-shenzhen) project page and Huang’s [edition update](https://www.crowdsupply.com/sutajio-kosagi/the-essential-guide-to-electronics-in-shenzhen/updates/revised-for-2024) | Revised Huaqiangbei maps and market locations, WeChat and digital etiquette coverage | [[Elective - Shenzhen Sourcing and Supplier Mandarin]] |
+| SparkFun [Qwiic Adapter Hookup Guide](https://learn.sparkfun.com/tutorials/qwiic-adapter-hookup-guide), [Qwiic FAQ](https://www.sparkfun.com/qwiic), and [PRT-14427 product page](https://www.sparkfun.com/qwiic-cable-100mm.html) | Public adapter example, exact header part number, cable pinout and nominal length | [[Elective - Shenzhen Sourcing and Supplier Mandarin]] |
+| JST [SH Connector datasheet](https://www.jst.com/wp-content/uploads/2025/06/eSH.pdf#page=3), pp. 1 and 3 | Side- and top-entry headers, ordering suffix, and PCB layout drawings | [[Elective - Shenzhen Sourcing and Supplier Mandarin]] |
