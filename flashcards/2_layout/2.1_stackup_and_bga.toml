@@ -59,8 +59,9 @@ back = "The plated barrel: cross-section ≈ π × hole diameter × plating thic
 [[card]]
 priority = 3
 guid = "wPwLs$R4GL"  # permanent Anki ID: don't edit or copy
-front = "0.30 mm via hole, 18 µm plating, 1.6 mm board: approximate barrel resistance?"
-back = "Cross-section ≈ 0.017 mm². Using room-temperature copper resistivity, R ≈ 1.6 mΩ. A temperature-rise limit needs a thermal estimate for the actual layout."
+front = "0.30 mm via hole, 18 µm plating, 1.6 mm board: rough current and resistance?"
+back = "About 0.7 A at a 10 °C rise, and ≈ 1.6 mΩ."
+extra = "A starting number for counting vias (inner-layer IPC-2221B formula, ≈ 0.017 mm² barrel). TI SLVA959B Table 3-1 lists 0.84 A for a 12 mil via. The real limit depends on the copper around it."
 
 [[card]]
 guid = "m9G)x~r@M}"  # permanent Anki ID: don't edit or copy
@@ -70,7 +71,7 @@ back = "Board thickness ÷ hole. Narrow deep holes plate thinner in the middle: 
 [[card]]
 guid = "O^Q%Wx9!Ue"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Which dimensions determine if a small via incurs a JLCPCB surcharge?"
-back = "Hole diameter, via pad diameter and layer count affect the available options. Check the quote for the actual stack-up and dimensions."
-extra = "The quote help lists 0.20 mm holes with pads ≥ 0.45 mm as a no-extra-charge option for applicable multilayer orders."
+front = "JLCPCB: smallest via hole with no surcharge?"
+back = "0.30 mm hole with ≥ 0.40 mm diameter. Any smaller hole on the order form adds a via fee + Kelvin test + plugging."
+extra = "Order form checked 2026-12-02. The help text says 0.20 mm holes are free with pads ≥ 0.45 mm, but the form didn't offer that. Trust the form."
 

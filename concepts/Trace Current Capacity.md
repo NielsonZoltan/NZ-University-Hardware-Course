@@ -35,8 +35,8 @@ and materials all affect temperature rise. The older fixed inner-layer penalty i
 - **Script the check.** Ours applies the formula above to every power net, adds a column that uses the outer k for inner
   tracks too (a suggestion from IPC-2152's stated finding, not its charts), and computes IR drop and via count. Pass/fail
   is the 2221B column unless a recorded decision accepts the other.
-  For a via, estimate its resistance separately from a trace's and check how it dissipates heat into the surrounding
-  layout. See [[Vias - Plating, Current and Cost]] for the barrel-resistance calculation.
+  For a first via count, allow about 0.7 A per 0.3 mm hole at a 10 °C rise, then check the layout around it.
+  Worked out in [[Vias - Plating, Current and Cost]].
 - **Short necks in a BGA escape** often fail 2221B on inner layers but pass the 2152-style reading. Before accepting one,
   check that the current is a real worst case and the voltage drop is small. If not, double the trace on a parallel layer
   or add a via.
