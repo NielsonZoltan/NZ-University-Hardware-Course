@@ -26,16 +26,15 @@ ESD damage is often partial: the part works but leaks or fails months later. And
 does little, because the spike takes the shortest path.
 
 ## In our designs
-- **MONK ESD policy** (Module Standard 6, pattern P6): TVS **where a person or cable can touch the circuit**: the debug
-  header and VIN. **None on the edge pads**: they go to a carrier, not the outside world, and TVS capacitance would load
-  fast clocks and ADC inputs. Carriers protect their own external connectors (carrier rule 3, Module Standard 7).
-- **Debug header:** MONK-STM32N6 D401 (TPD4E1U06, 4 channels) guards TMS/SWDIO, TCK/SWCLK, TDO/SWO and TDI, placed
-  ≤ 5 mm from J401 with its GND via at pin 2 (Layout Guide 3.9; MN-28).
-- **USB:** first planned as a USBLC6-2SC6Y on the module (MN-42), then moved to the carrier at the connector when the
-  USB pairs went straight to the castellations (MN-42b).
-- **VIN:** series block D101 = SMAJ5.0A, V_RWM 5.0 V, which is one of the limits that fixes VIN at 5.0 V ± 5 %
-  (Module Standard 2). The series has no reverse-polarity protection (MC-16): reversed VIN forward-biases the TVS; a
-  current-limited supply survives, an unlimited one doesn't.
+- **Our ESD policy:** TVS **where a person or cable can touch the circuit**: the debug header and the supply input.
+  **None on a module's edge pads**: they go to a carrier, not the outside world, and TVS capacitance would load fast
+  clocks and ADC inputs. Carriers protect their own external connectors.
+- **Debug header:** a 4-channel array (e.g. TPD4E1U06) guards the SWD/JTAG lines, within 5 mm of the header, with its GND
+  via at its ground pin.
+- **USB:** a low-capacitance array at the connector, not at the MCU.
+- **Supply input:** a 5 V TVS such as SMAJ5.0A has V_RWM 5.0 V, which also limits how far above 5 V the input may sit. A TVS
+  isn't reverse-polarity protection: a reversed supply forward-biases it. A current-limited supply survives that, an
+  unlimited one doesn't.
 - **Placement lesson** (HW-Project-Template LEARNINGS §4): "ESD array channel assignment is a placement decision too":
   an array guarding two connector pins 13 mm apart can't sit next to both. Assign channels so each array's pins are
   adjacent on the connector.
@@ -47,16 +46,14 @@ does little, because the spike takes the shortest path.
 
 ## Check yourself
 - What does V_RWM mean, and how do you pick it?
-- Why doesn't a MONK module put TVS diodes on its 144 edge pads?
+- Why doesn't a castellated module put TVS diodes on its edge pads?
 - Why does a TVS on a USB line have to be a low-capacitance type?
 - An ESD array 25 mm from its connector: what's wrong?
-- What happens to D101 if someone wires VIN backwards?
+- What happens to an input TVS if someone wires the supply backwards?
 
 ## My notes
 
 
 ## Sources
-- MONK Series - Module Standard v0.2, Sections 2, 6 and 7.
-- MONK-STM32N6 - Layout Guide v0.11, Section 3.9; Scope and Differences v0.11, MN-28, MN-42, MN-42b.
 - HW-Project-Template LEARNINGS.md, Section 4 (ESD channel assignment).
 - ESD mechanism and TVS selection parameters: general practice, not checked against a source.

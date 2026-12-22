@@ -3,8 +3,8 @@ tags: [map]
 ---
 # Hardware - Map
 
-The path through the material, in learning order. Each section builds on the one before. Examples come from the real
-MONK-STM32N6 module (decision IDs MN-xx) and the MONK series standard (MS-xx).
+The path through the material, in learning order. Each section builds on the one before. Examples come from
+real boards, made general, and from public datasheets.
 
 ## 0. Practical tips
 - [[Hardware Tips and Tricks]]: short lessons, one line each. Read now, re-read after each section.
@@ -12,7 +12,7 @@ MONK-STM32N6 module (decision IDs MN-xx) and the MONK series standard (MS-xx).
 ## 1. Power
 Getting clean, correct supplies to the chip.
 1. [[Decoupling Capacitors]]: local charge at every supply pin
-2. [[LDO vs Buck - Heat and Efficiency]]: (V_in − V_out) × I, and the +3V3 budget worked through
+2. [[LDO vs Buck - Heat and Efficiency]]: (V_in − V_out) × I, and an LDO's heat worked through
 3. [[Power Sequencing]]: which rail first, and by how much
 4. [[Ferrite Beads]]: quiet branches off a noisy rail
 5. [[I-O Voltage Domains|I/O Voltage Domains]]: 1.8 V vs 3.3 V banks, fuses, level shifting
@@ -32,9 +32,9 @@ Turning the schematic into copper that works at speed.
 3. [[Vias - Plating, Current and Cost]]: drill then plate, the barrel carries the current, hole-size pricing
 4. [[Controlled Impedance]]: when a trace becomes a transmission line
 5. [[Differential Pairs]]: USB at 90 Ω
-6. [[Length Matching]]: the XSPI 1.27 mm rule
+6. [[Length Matching]]: an octal flash's 1.27 mm rule
 7. [[Series Termination]]: the 33 Ω on the flash clock
-8. [[Castellated Modules]]: the MONK edge
+8. [[Castellated Modules]]: a module's soldered edge
 9. [[Shield Can and Boundary Filtering]]: EMC at the module level
 
 ## 3. Assembly

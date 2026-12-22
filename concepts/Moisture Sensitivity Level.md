@@ -27,12 +27,12 @@ carrier) is another steam event.
 ## In our designs
 - **Practice dummy BGA:** TopLine BGA144T.8C-DC128D is **MSL-3**, "recommend baking 24 hours @ 125C to remove moisture
   prior to soldering to PC board" (drawing 581283 Rev A, note 9).
-- **Oscillator:** ECS-3225MVLC is **MSL 1** (datasheet Rev 2023, from the repo's text copy).
+- **Oscillator:** ECS-3225MVLC is **MSL 1** (datasheet Rev 2023).
 - **TI parts:** the TPS745 datasheet lists "MSL rating / Peak reflow" per orderable part in its packaging table
   (SBVS326A, orderable information, note 5).
-- **Plan** (BGA practice plan, 2026-11-25): budget the reflow count with MSL 3 in mind, since modules see two reflows
+- **Plan:** budget the reflow count with MSL 3 in mind, since modules see two reflows
   ([[Castellated Modules]]).
-- Suggested habit (Claude, not verified as an NZ rule): write the bag-open date on every opened MSL ≥ 2 reel, and
+- Suggested habit (not a verified rule): write the bag-open date on every opened MSL ≥ 2 reel, and
   reseal with fresh desiccant.
 
 ## Related
@@ -52,7 +52,6 @@ carrier) is another steam event.
 
 ## Sources
 - TopLine BGA144T.8C-DC128D drawing 581283 Rev A, sheet 1, note 9.
-- ECS-3225MVLC datasheet Rev 2023 (MONK-STM32N6 `docs/datasheets/md/` text copy): MSL 1.
+- ECS-3225MVLC datasheet Rev 2023: MSL 1.
 - TPS745 SBVS326A, packaging / orderable information, note 5.
-- BGA practice plan agreed 2026-11-25 (Claude's project memory).
 - MSL scale, floor-life example, J-STD-020 / J-STD-033: general practice, not checked against the standards.

@@ -35,24 +35,20 @@ that drop, so it has to stay below the flash's input-low threshold (V_IL).
 - A direct wire works too, but then the flash side (or its pull-up network) becomes part of the MCU's reset net.
 
 ## In our designs
-- **MN-41 (rev 1):** "RESET# of both [memories] from NRST through a Schottky D301 with a 10 k pull-up (R303)", copied
-  from ST's DK (MB1939 sheet 7 uses a BAT60J, D4). D301 = **BAT54HT1G**, because the DK's BAT60JFILM had 0 stock on
-  2026-11-25. "At 0.33 mA its ~0.3 V drop keeps RESET# low."
-  - 0.33 mA = 3.3 V / 10 k: the pull-up current when NRST is low, at the 3.3 V supply MN-41 assumed.
-  - MN-45 moved the flash and R303 to +1V8_IO. The current is now roughly 1.8 V / 10 k ≈ 0.18 mA (arithmetic, ignoring
-    the diode drop), so the drop is a little lower. The flash's V_IL at 1.8 V hasn't been checked in these notes:
-    check 002-18216.
-- **Rev 0 → rev 1 change** (Rev 1 Memory Options §6): rev 0 tied RESET# straight to NRST. Adopting the diode was a
-  deliberate copy of ST's pattern.
-- **NRST cap limit** (MN-30): internal resets must pull NRST below V_IL, or "the flash RESET# misses watchdog /
-  software resets". The diode adds its drop on top, so NRST must really reach a clean low.
-- **Firmware gap** (Firmware Notes): a software reset that doesn't pull NRST leaves the memory in its current mode.
-  Suggested (Claude, not verified): issue the flash's software reset before a warm restart.
+- **ST's dev kit does this** for its external memories (MB1939 sheet 7, a BAT60J with a 10 k pull-up). A **BAT54HT1G** is
+  an easy substitute. We use the same pattern.
+  - Pull-up current when NRST is low: 3.3 V / 10 k = 0.33 mA, where the diode drops about 0.3 V. With the flash on 1.8 V
+    it's roughly 0.18 mA, and the drop is a little lower.
+  - Check the flash's V_IL at the voltage it runs at. At 1.8 V there's less room.
+- **NRST capacitance limit:** internal resets must pull NRST below V_IL, or the flash misses watchdog and software resets
+  ([[Pull-up and Pull-down Resistors]]). The diode adds its drop on top, so NRST must reach a clean low.
+- **Firmware gap:** a software reset that doesn't pull NRST leaves the memory in its current mode. Suggested (not
+  verified): issue the flash's software reset before a warm restart.
 
 ## Related
 - [[Pull-up and Pull-down Resistors]]: the 10 k on RESET#
 - [[I-O Voltage Domains|I/O Voltage Domains]]: the pull-up goes to the *flash's* rail
-- [[ERC, DRC and Netlist Checks]]: an audit found the reset-cap problem
+- [[ERC, DRC and Netlist Checks]]: a datasheet audit catches a reset cap that's too big
 
 ## Check yourself
 - Draw the NRST → RESET# circuit from memory and mark which way the diode points.
@@ -65,7 +61,5 @@ that drop, so it has to stay below the flash's input-low threshold (V_IL).
 
 
 ## Sources
-- MONK-STM32N6 - Scope and Differences v0.11: MN-30, MN-41, MN-45.
-- MONK-STM32N6 - Rev 1 Memory Options §6 (ST STM32N6570-DK MB1939-N6570-C02 sheet 7).
-- MONK-STM32N6 - Firmware Notes (Memory reset / INT row).
+- ST STM32N6570-DK schematic MB1939-N6570-C02 sheet 7 (second-hand: not re-read for this note).
 - Schottky vs silicon forward drop: general practice, not checked against a source.

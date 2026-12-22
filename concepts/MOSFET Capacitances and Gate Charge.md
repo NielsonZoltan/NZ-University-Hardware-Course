@@ -14,7 +14,7 @@ those are what you can measure from outside:
 | **Coss**, output capacitance | C_DS + C_GD, seen across drain–source | energy dumped on every hard turn-on, dead-time transitions |
 | **Crss**, reverse transfer (Miller) capacitance | C_GD alone, gate to drain | how hard the drain's voltage swing kicks the gate |
 
-Our carrier FET, **IMZC140R011M2H** (Infineon 1400 V SiC, datasheet Rev 1.00, Table 4 p.4), measured at V_DS = 1000 V:
+Example: **IMZC140R011M2H** (Infineon 1400 V SiC, datasheet Rev 1.00, Table 4 p.4), measured at V_DS = 1000 V:
 Ciss **4830 pF**, Coss **168 pF**, Crss **15 pF**.
 
 Ciss is about 29× Coss, but that ratio isn't the useful part. What matters is what each one costs in the circuit.
@@ -58,17 +58,15 @@ gate-loop inductance matters.
 - **Parallel parts add capacitance.** An anti-parallel diode adds its own capacitance to Coss (below).
 
 ## In our designs
-- **MONK-Motor-Carrier:** IMZC140R011M2H, six per inverter, two inverters (Mik 2026-11-24).
-- **Anti-parallel SiC Schottky (Mik, via Landon 2026-11-30):** **ASA050V170B5**, 1700 V / 50 A (Luminus, preliminary
-  datasheet Rev 00), across each FET "in case we want to push beyond the FET's internal diode". Why:
+- **Adding an anti-parallel SiC Schottky** across each FET relieves its internal body diode. Example: Luminus
+  **ASA050V170B5**, 1700 V / 50 A (preliminary datasheet Rev 00), across the FET above:
   - The FET's body diode drops **4.2 V typ at 69.1 A** (Table 6 p.7). The Schottky drops **1.40 V typ at 50 A**, so during
     dead time it takes the current at about a third of the loss.
-  - The FET's body diode is rated **108 A continuous at 25 °C case, 59 A at 100 °C** (Table 5 p.6). Mik's note said 30 A;
-    that's worth asking about.
+  - The FET's body diode is rated **108 A continuous at 25 °C case, 59 A at 100 °C** (Table 5 p.6). Check that rating
+    before assuming you need the extra diode.
   - **Cost:** the Schottky's capacitive charge **Q_C = 360 nC at 1200 V** (more than the FET's own Q_oss of 294 nC at
     1000 V) and **E_C = 151 µJ**. Adding it roughly doubles the switch node's capacitance: more turn-on loss and slower
     dead-time swings. That trade is the real decision.
-- Gate drivers: NCV51563 per FET; dead-time resistor RDT sets 10 ns/kΩ (carrier O-02, still open).
 
 ## Related
 - [[Kelvin Connections]]: keeping the gate loop free of load current (TO-247-4)
@@ -78,7 +76,7 @@ gate-loop inductance matters.
 
 ## Check yourself
 - Why is `Q_G = 130 nC` bigger than `Ciss × 18 V = 87 nC`? Where does the extra charge go?
-- Gate-drive power at 0/18 V, 50 kHz, for all 12 FETs on the carrier?
+- Gate-drive power at 0/18 V, 50 kHz, for the 6 FETs of a 3-phase inverter?
 - Why use C_o(tr) = 368 pF and not Coss = 168 pF to estimate the dead-time swing?
 - At what load current does the switch node take longer than 100 ns to swing (FET only, then FET + Schottky)?
 - A drain edge of 80 V/ns on the low-side FET: how much current does Crss push into its gate? What keeps it off?
@@ -89,10 +87,7 @@ gate-loop inductance matters.
 ## Sources
 - IMZC140R011M2H datasheet, Infineon, Rev 1.00 (2025-06-12): Table 3 p.4 (recommended gate voltages), Table 4 p.4–5
   (Ciss, Coss, Crss, E_oss, Q_oss, C_o(er), C_o(tr), Q_G, Q_GD, R_G,int), Table 5 p.6 and Table 6 p.7 (body diode).
-  NZ Datasheets/Discretes.
 - ASA050V170B5 preliminary datasheet, Luminus / Analog Power Conversion-Electronics, Rev 00 (Dec 2024), p.2: V_F,
-  C, Q_C, E_C. NZ Datasheets/Discretes.
-- Landon's Duck.ai Q&A (2026-11-30) on Ciss vs Coss: the starting question. Its `I ≈ C ΔV / t` estimate is corrected
-  above (use Q_G; capacitances vary with V_DS).
+  C, Q_C, E_C.
 - Formulas (P = Q_G ΔV f, Miller plateau, dead-time swing) are standard practice (Claude, not checked against a
   specific app note); Infineon's gate-drive application notes cover them for CoolSiC.

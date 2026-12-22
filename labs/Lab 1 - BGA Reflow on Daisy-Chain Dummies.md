@@ -4,7 +4,7 @@ tags: [lab, assembly, bga]
 # Lab 1: BGA Reflow on Daisy-Chain Dummies
 
 Solder dummy BGAs with our real process (stencil, TS391SNL paste, LumenPnP, oven) and prove every joint with a meter,
-before a real STM32N6 goes on a board. This is the hands-on part of MN-03 / O-13.
+before a real MCU goes on a board.
 
 Read first: [[Daisy-Chain Test Coupons]], [[Solder Paste and Stencils]], [[Reflow Soldering and Profiles]],
 [[Moisture Sensitivity Level]].
@@ -12,9 +12,9 @@ Read first: [[Daisy-Chain Test Coupons]], [[Solder Paste and Stencils]], [[Reflo
 ---
 
 ## You need
-- Daisy-chain dummies: TopLine BGA144T.8C-DC128D (0.8 mm, the N6 stand-in) and BGA24T1.0C-DC057AD (the memory
+- Daisy-chain dummies: TopLine BGA144T.8C-DC128D (0.8 mm, the MCU stand-in) and BGA24T1.0C-DC057AD (the memory
   stand-in), or the Practical Components CABGA192 / CABGA36 parts, plus a practice board that matches them.
-- The dummy's daisy-chain drawing / netlist (NZ Datasheets, Materials & Consumables).
+- The dummy's daisy-chain drawing / netlist.
 - Chip Quik TS391SNL paste, the stencil for the practice board, squeegee, IPA and wipes.
 - LumenPnP (or tweezers and a microscope for hand placement), the reflow oven.
 - A thermocouple and logger (or meter with a thermocouple input), Kapton tape, a scrap board.
@@ -68,10 +68,9 @@ You're finished when you can do these, not when you've spent a set time on it.
 - [ ] A measured profile log that matches the paste's recommended profile, saved with the lab notes
 - [ ] Results written as an ELN entry: settings, measurements (**Measured**), and what you think caused any failure
       (**Suggested**), kept apart (LEARNINGS P11)
-- [ ] You can explain to Mik why a single daisy chain can't find a solder bridge, and how interleaved chains do
+- [ ] You can explain why a single daisy chain can't find a solder bridge, and how interleaved chains do
 - [ ] Second-reflow result recorded
 
 ## Sources
-- MONK-STM32N6 Scope and Differences v0.11, MN-03 and O-13.
 - TopLine drawing 581283 Rev A; Chip Quik TS391SNL250 Rev 1.2.
 - HW-Project-Template LEARNINGS.md (P11, Section 4) and CHECKLIST.md Phase 5.

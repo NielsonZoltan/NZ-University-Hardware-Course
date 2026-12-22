@@ -24,7 +24,7 @@ d = aperture diameter, t = stencil thickness. The usual minimum is **AR ≥ 0.66
 not checked against the standard). Below that, paste stays in the hole and the pad gets too little.
 
 Examples:
-- N6 VFBGA264 footprint: 0.40 mm paste opening for a 0.10 mm stencil (DS14791 Table 139, Scope O-21b):
+- STM32N6 VFBGA264 footprint: 0.40 mm paste opening for a 0.10 mm stencil (DS14791 Table 139):
   AR = 0.40 / 0.40 = **1.0**. Fine.
 - A 0.33 mm aperture with a 0.125 mm stencil: 0.33 / 0.5 = **0.66**. Right at the limit.
 
@@ -41,10 +41,10 @@ where you can't see them without X-ray.
 - **Dummy BGA pads** (TopLine BGA144T.8C-DC128D, drawing 581283 Rev A, notes 3–5): ball 0.406 mm before reflow,
   **solder-mask-defined** pad opening 0.33 mm, pad copper 0.43 mm. "Solder-mask-defined" means the mask opening, not
   the copper, sets the pad edge.
-- **Stencil thickness:** ST's land pattern assumes 0.10 mm (O-21b). TI's TPS745 example stencil is 0.125 mm
+- **Stencil thickness:** ST's land pattern assumes 0.10 mm. TI's TPS745 example stencil is 0.125 mm
   (SBVS326A, DRV0006A example stencil design). One stencil serves both, so check the smallest apertures at the chosen
   thickness.
-- **In-house assembly** (MN-03): LumenPnP + oven; prove the process on dummies first: [[Daisy-Chain Test Coupons]].
+- **In-house assembly:** LumenPnP + oven; prove the process on dummies first: [[Daisy-Chain Test Coupons]].
 
 ## Related
 - [[Reflow Soldering and Profiles]]
@@ -63,9 +63,9 @@ where you can't see them without X-ray.
 
 
 ## Sources
-- Chip Quik TS391SNL250 datasheet Rev 1.2 (NZ Datasheets, Materials & Consumables), p.1.
+- ST DS14791 Table 139 (second-hand: not re-read for this note).
+- Chip Quik TS391SNL250 datasheet Rev 1.2, p.1.
 - TopLine BGA144T.8C-DC128D drawing 581283 Rev A, sheet 1 notes 3–5.
-- MONK-STM32N6 - Scope and Differences v0.11, O-21b (DS14791 Table 139), MN-03.
-- TPS745 SBVS326A, DRV0006A example stencil design (from the repo's text copy).
+- TPS745 SBVS326A, DRV0006A example stencil design.
 - HW-Project-Template LEARNINGS.md, Section 4.
 - Area-ratio formula and 0.66 minimum: general practice, not checked against IPC-7525.

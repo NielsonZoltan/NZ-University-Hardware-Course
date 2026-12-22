@@ -34,14 +34,14 @@ board, burnt flux. BGA joints can't be inspected by eye, so the profile has to b
   optimization"): the chart marks 150 °C and 175 °C (soak), **217 °C (liquidus)** and a **249 °C peak**, on a time axis
   to about 270 s. Melting point 217–220 °C (p.1): SAC305 starts
   to melt at 217 °C (solidus) and is fully melted by about 220 °C (true liquidus). The chart labels 217 °C "liquidus".
-- **Modules are reflowed twice** (Module Standard 9): their own assembly, then onto the carrier. Peak 260 °C, SAC305 on
+- **Modules are reflowed twice:** their own assembly, then onto the carrier. Peak 260 °C, SAC305 on
   the module. The PTS810 button and the ECS oscillator allow **2 cycles**, so no reflow rework once a module is on a
-  carrier (Lessons D8).
-- **Plan** (BGA practice plan, 2026-11-25): keep the same SAC305 for module and carrier rather than step soldering,
+  carrier ([[Castellated Modules]]).
+- **Plan:** keep the same SAC305 for module and carrier rather than step soldering,
   budget the reflow count, and include a **second-reflow test** on the practice coupon.
 - **Measure it** (LEARNINGS §4, CHECKLIST Phase 5): confirm the paste alloy before choosing a profile; thermocouple on a
   scrap board, because the oven's own sensor can be 5–10 °C off.
-- **Board material** (Module Standard 9): FR-4 Tg ≥ 170 °C; parts rated ≥ 125 °C where available.
+- **Board material:** FR-4 Tg ≥ 170 °C; parts rated ≥ 125 °C where available.
 
 ## Related
 - [[Solder Paste and Stencils]]
@@ -53,7 +53,7 @@ board, burnt flux. BGA joints can't be inspected by eye, so the profile has to b
 - Name the four zones of a reflow profile and what each one is for.
 - What is liquidus, and what is it for SAC305?
 - Why must the profile be measured on a board and not read off the oven?
-- Why does a MONK module limit reflow rework after it's on a carrier?
+- Why is reflow rework limited once a module is on a carrier?
 - What's the trade-off of step soldering with a low-melt alloy?
 
 ## My notes
@@ -61,7 +61,5 @@ board, burnt flux. BGA joints can't be inspected by eye, so the profile has to b
 
 ## Sources
 - Chip Quik TS391SNL250 datasheet Rev 1.2, p.1 (melting point) and p.2 (recommended profile chart).
-- MONK Series - Module Standard v0.2, Section 9; Lessons from MONK-F28386D Rev 1, D8.
 - HW-Project-Template LEARNINGS.md Section 4; CHECKLIST.md Phase 5.
-- BGA practice plan agreed 2026-11-25 (Landon / Andrew, recorded in Claude's project memory, not in a repo doc yet).
 - Profile zones and step soldering: general practice, not checked against a source.
