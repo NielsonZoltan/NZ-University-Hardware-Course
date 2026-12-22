@@ -12,6 +12,8 @@ Vendor documents and standards the notes cite. Examples from our own boards are 
 | TopLine BGA144T.8C-DC128D drawing 581283 Rev A (Materials & Consumables) | Dummy BGA: ball, pad, MSL-3, bake 24 h at 125 °C | [[Moisture Sensitivity Level]], [[Daisy-Chain Test Coupons]] |
 | TopLine BGA24T1.0C-DC057AD drawing 510574 Rev B; Practical Components CABGA192 / CABGA36 images and netlists | Other daisy-chain dummies | Not read in detail for these notes |
 | ST AN5967 Rev 6, DS14791 Rev 11, RM0486 Rev 4 (MCU) | STM32N6 hardware rules, ratings, fuses | Cited second-hand; not re-read for these notes |
+| onsemi 2N7002L/D Rev 11; Rohm RUM001L02 Rev 003 (Discretes) | Gate threshold vs specified R_DS(on) | [[MOSFETs as Power Switches]] |
+| TI TPS22917 SLVSDW8B; TI TPS2121 SLVSEA3F (Power) | Load switch inrush and reverse blocking; power mux switchover and current limit | [[MOSFETs as Power Switches]] |
 | TI TPS745 SBVS326A (Power) | LDO θJA, soft-start, example stencil, MSL table | [[LDO vs Buck - Heat and Efficiency]] |
 | Infineon S28HL/HS 002-18216 (Memory) | Flash INT# pull-up range, power-up mode | Cited second-hand |
 | ST STM32N6570-DK schematic MB1939-N6570-C02, sheet 7 (MCU) | Reference octal-flash wiring and routing rules | Cited second-hand |

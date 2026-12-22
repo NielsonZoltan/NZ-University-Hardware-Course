@@ -69,6 +69,7 @@ gate-loop inductance matters.
     dead-time swings. That trade is the real decision.
 
 ## Related
+- [[MOSFETs as Power Switches]]: read this first if FET circuits confuse you
 - [[Kelvin Connections]]: keeping the gate loop free of load current (TO-247-4)
 - [[Decoupling Capacitors]] (the gate driver's supply caps deliver the Q_G pulses)
 - [[Schottky Diode Isolation]] (the same diode physics: low forward drop, no stored charge, but capacitance)

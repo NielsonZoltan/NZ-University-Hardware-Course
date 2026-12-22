@@ -33,6 +33,7 @@ You can draw a correct support circuit for a part from its datasheet.
 - [ ] Choose pull values from a datasheet range and as few different values as you can
 - [ ] Draw a one-way reset with a Schottky and say what sets the low level
 - [ ] Place TVS / ESD parts where a person or cable can touch the circuit, and pick V_RWM
+- [ ] Pick a load switch, e-fuse or power mux, and say where current could flow backwards and what limits the inrush
 - [ ] Use PWR_FLAG correctly and explain when one would hide a real fault
 - [ ] Check a sheet: ERC 0, render reviewed, netlist diff 0
 
