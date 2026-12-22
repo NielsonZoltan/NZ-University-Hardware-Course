@@ -17,31 +17,32 @@ back = "Core: rigid cured dielectric with copper on both sides. Prepreg: uncured
 [[card]]
 guid = "Onb@)CZ]a2"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "BGA via-gap budget: 0.8 mm pitch, 0.45 mm vias, 0.125 mm clearance. Traces per gap?"
+front = "BGA via-gap budget: 0.8 mm pitch, 0.45 mm via pads, 0.125 mm copper clearance. Traces per gap?"
 back = "Gap = 0.35 mm = 0.10 trace + 2 × 0.125, so one 0.10 mm trace per gap, zero margin."
 
 [[card]]
 guid = "FYFU#]BjLl"  # permanent Anki ID: don't edit or copy
-front = "Why must escape lines leave a BGA at right angles to its edge?"
-back = "A run along a row inside the field uses a gap in every column and walls off the balls behind it."
+front = "Why take BGA escape traces toward the edge before turning along it?"
+back = "A sideways run inside the field can occupy many gaps in the via rows and wall off balls behind it."
 
 [[card]]
 priority = 3
 guid = "uaAudR;tvQ"  # permanent Anki ID: don't edit or copy
-front = "Two escape lines cross on one layer: which one hops?"
-back = "The digital one (2 vias, outside the BGA). Analog never hops."
+front = "In the course's BGA escape example, which line changes layer when digital and analog routes cross?"
+back = "The example keeps the sensitive analog route on its layer and moves the digital route through two vias outside the BGA. For another design, compare the routing and return paths of both nets."
 
 [[card]]
 guid = "zL!hdLKQ&s"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Our castellation drill and pad for a 1.27 mm edge, and why?"
+front = "Castellation drill and pad in the 1.27 mm pitch example, and why?"
 back = "0.7 mm drill, 1.1 mm pad, 1.27 mm pitch: 1.27 mm header pins (0.57 mm across corners) jam at 0.6 mm."
 
 [[card]]
 guid = "I%7!cG]:FC"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Which board finish do castellations need at JLCPCB, and why?"
-back = "ENIG: JLCPCB plates castellated edges on ENIG only."
+front = "What needs checking before choosing a surface finish for JLCPCB castellations?"
+back = "Check the available finishes with the castellated-hole process selected. JLCPCB's quote guide excludes OSP for castellated holes."
+extra = "The course example uses ENIG for a flat finish."
 
 [[card]]
 guid = "N+i(0yB95i"  # permanent Anki ID: don't edit or copy
@@ -53,13 +54,13 @@ back = "Laminate, drill, desmear, electroless copper seed, electroplate. The pla
 guid = "ow7xI+868-"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Which part of a via carries current between layers, and how do you get more capacity?"
-back = "The plated barrel: cross-section ≈ π × hole × plating. Bigger hole or more vias in parallel; a bigger pad/diameter adds nothing."
+back = "The plated barrel: cross-section ≈ π × hole diameter × plating thickness. A wider hole, thicker plating or more vias in parallel increases barrel area. A larger pad alone leaves barrel area unchanged."
 
 [[card]]
 priority = 3
 guid = "wPwLs$R4GL"  # permanent Anki ID: don't edit or copy
-front = "0.30 mm via hole, 18 µm plating, 1.6 mm board: resistance and rough current?"
-back = "≈ 0.017 mm², ≈ 1.6 mΩ; ≈ 0.7 A at 10 °C rise by the conservative inner-layer IPC-2221B formula (≈ 1 A at 20 °C)."
+front = "0.30 mm via hole, 18 µm plating, 1.6 mm board: approximate barrel resistance?"
+back = "Cross-section ≈ 0.017 mm². Using room-temperature copper resistivity, R ≈ 1.6 mΩ. A temperature-rise limit needs a thermal estimate for the actual layout."
 
 [[card]]
 guid = "m9G)x~r@M}"  # permanent Anki ID: don't edit or copy
@@ -69,6 +70,7 @@ back = "Board thickness ÷ hole. Narrow deep holes plate thinner in the middle: 
 [[card]]
 guid = "O^Q%Wx9!Ue"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "JLCPCB: smallest via hole with no surcharge?"
-back = "0.30 mm hole with ≥ 0.40 mm diameter. Any smaller hole on the order form adds a via fee + Kelvin test + plugging."
+front = "Which dimensions determine if a small via incurs a JLCPCB surcharge?"
+back = "Hole diameter, via pad diameter and layer count affect the available options. Check the quote for the actual stack-up and dimensions."
+extra = "The quote help lists 0.20 mm holes with pads ≥ 0.45 mm as a no-extra-charge option for applicable multilayer orders."
 

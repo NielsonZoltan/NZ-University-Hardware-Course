@@ -36,8 +36,8 @@ the edge pads decides whether lines cross.
   1. Every ball's via goes through all layers: pick an inner layer per line, with **no added via**.
   2. **Exit at right angles to the BGA edge; turn only outside the ball outline.** A run along a row inside the field
      walls off the balls behind it.
-  3. Going round the BGA, exit order must match pad order round the board edge, or two lines must cross. A **digital**
-     line hops (2 vias, outside the BGA); **analog never hops**.
+  3. In this escape geometry, choose an exit order that follows the pad order. When crossing is unavoidable in the
+     example, the digital line changes layers outside the BGA so the sensitive analog route keeps its return path.
 - **Swap pins to untangle.** Where a signal may use any of several balls, reassign balls so their order matches the
   pads. A min-cost assignment script does this well for dozens of GPIO. Only the firmware pin map changes.
 - **Decoupling caps compete for the same edge**: not every cap fits in one row round a small BGA body.
@@ -51,7 +51,7 @@ the edge pads decides whether lines cross.
 ## Check yourself
 - Draw a dog-bone fan-out for a 2 × 2 corner of balls.
 - With 0.45 mm vias at 0.8 mm pitch and 0.125 mm clearance, what's the widest trace that fits one per gap?
-- Why must lines leave the BGA at right angles?
+- Why take escape lines toward the edge before turning along it?
 - Why may a digital line hop layers to uncross, but an analog line not?
 - Why is a pin swap free on a module but expensive on a fixed carrier?
 

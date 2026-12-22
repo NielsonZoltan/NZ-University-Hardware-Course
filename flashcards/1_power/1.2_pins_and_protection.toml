@@ -6,8 +6,8 @@ priority = 2
 [[card]]
 guid = "m=M[9J1mSa"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "What sets a pin's logic-high level on a multi-bank MCU?"
-back = "Its bank's I/O supply (VDDIOx)."
+front = "What sets the output-high voltage of a push-pull pin on a multi-bank MCU?"
+back = "Its bank's I/O supply (VDDIOx). Check the specified minimum V_OH at the expected load current."
 
 [[card]]
 guid = "eu-`o#*-4g"  # permanent Anki ID: don't edit or copy
@@ -19,14 +19,14 @@ extra = "RM0486 Rev 4 p.245 and p.395."
 [[card]]
 guid = "wIsdFmZ$L2"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "STM32N6 OSC_IN input level?"
+front = "STM32N6 OSC_IN input level in HSE digital bypass?"
 back = "1.8 V only (VDDA18AON domain). Don't feed it from a 3.3 V oscillator."
 
 [[card]]
 guid = "A[%akW&xKd"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "What does an open-drain output need to make a logic high?"
-back = "A pull-up resistor. It can only pull low, so several can share one wire (wired-OR)."
+back = "An external pull-up brings the line high when all outputs release it. Any output can sink current and pull it low, so active-low assertions are wired-OR."
 
 [[card]]
 guid = "hrm:iGFe0%"  # permanent Anki ID: don't edit or copy
@@ -36,8 +36,8 @@ back = "Keeps the flash deselected while the MCU pins float in reset and boot."
 [[card]]
 guid = "CUpBKG`dKM"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "STM32N6 NRST external capacitance limit, and a safe cap?"
-back = "≤ 10 nF total, including anything plugged in; about 2.2 nF is safe (DS14791 Table 72)."
+front = "STM32N6 NRST external capacitance limit?"
+back = "10 nF maximum external capacitance. Include attached circuitry when checking the budget (DS14791 Table 72)."
 extra = "Above it, internal resets may not pull NRST low enough and the flash RESET# misses them."
 
 [[card]]
@@ -55,20 +55,20 @@ back = "Lower forward drop (about 0.3 V at low current), so RESET# low = NRST lo
 guid = "LW=-CbYZf>"  # permanent Anki ID: don't edit or copy
 front = "Where do ESD protection parts (TVS) belong, and what can they harm?"
 back = "Right at connectors and anything a person or cable can touch, before the trace reaches the chip. Their capacitance loads fast and ADC lines, so pick low-capacitance ones there."
-extra = "On a module: TVS on the debug header and supply input only; the carrier protects its own connectors."
+extra = "Give the TVS a short, low-inductance discharge path. On a module and carrier, protect the exposed entry points."
 
 [[card]]
 guid = "to&(M$:7#N"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "A trace runs too hot at its current. What helps, and why doesn't twice the width carry twice the current?"
-back = "Wider or thicker copper, a nearby plane to spread the heat, or sharing the current across layers. Doubling the copper area carries only about 1.65× the current for the same temperature rise."
-extra = "IPC-2221B: I = k × ΔT^0.44 × A^0.725 (A in mil², ΔT in °C), k = 0.048 outer, 0.024 inner. Look it up or use a calculator."
+back = "Wider or thicker copper, a nearby plane to spread heat, or parallel paths can help. Allowable current also depends on how the board sheds heat."
+extra = "The older IPC-2221-style estimate scales as A^0.725, so twice the area gives about 1.65× the current at the same temperature rise in that model."
 
 [[card]]
 priority = 3
 guid = "pnd%Wn8jS;"  # permanent Anki ID: don't edit or copy
 front = "What did IPC-2152 find about inner traces?"
-back = "Inner traces are not worse than outer ones, and nearby planes cool traces a lot. IPC-2221B is very conservative inside."
+back = "Layer location alone does not set current capacity. Nearby planes and the rest of the stack-up change the heat path, so the old fixed inner-layer penalty is a rough approximation."
 
 [[card]]
 priority = 3

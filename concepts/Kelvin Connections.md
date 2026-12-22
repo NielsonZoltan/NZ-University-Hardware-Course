@@ -5,12 +5,13 @@ status: seed
 # Kelvin Connections
 
 ## The idea
-A **Kelvin connection** is a separate wire joined *right at a device's pin* that carries (almost) no current. It is used
-only to sense a voltage or to return a small signal, while the big current takes its own path. The voltage drop and the
-inductive kick of the power path then stay out of the small signal's loop.
+A **Kelvin connection** is a separate sense or return connection made *right at a device's terminal*. It keeps the
+load current's voltage drop and inductive kick out of the sense or drive loop. A Kelvin source used for gate drive still
+carries gate current.
 
 The name comes from Kelvin's **4-wire resistance measurement**: two wires push a current through the part, two other
-wires measure the voltage across it. No current flows in the measuring wires, so their resistance adds no error.
+wires measure the voltage across it. A high-impedance meter draws very little current in the measuring wires, so their
+voltage drop is negligible.
 
 Two effects make a shared path bad:
 - **Resistive drop:** V = I·R. 50 A through 0.1 mΩ of copper is 5 mV, as big as a shunt signal.

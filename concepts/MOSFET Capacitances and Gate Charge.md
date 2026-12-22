@@ -20,9 +20,9 @@ Ciss **4830 pF**, Coss **168 pF**, Crss **15 pF**.
 Ciss is about 29× Coss, but that ratio isn't the useful part. What matters is what each one costs in the circuit.
 
 ### Gate side: use gate charge, not Ciss
-The quick estimate `Q = Ciss × ΔV` undercounts. 4.83 nF × 18 V = 87 nC, but the datasheet's **total gate charge
-Q_G = 130 nC** (0 → 18 V, Table 4 p.5). The missing ~40 nC is the **Miller plateau**: while the drain swings 1000 V,
-the gate voltage sits flat and the driver's current goes into charging C_GD through that whole swing (Q_GD = 34 nC).
+The quick estimate `Q = Ciss × ΔV` uses the small-signal capacitance at one bias. Here it gives 4.83 nF × 18 V =
+87 nC, while the datasheet gives **Q_G = 130 nC** (0 → 18 V, Table 4 p.5). One reason is the **Miller plateau**: the
+drain voltage swings while the gate voltage changes little and the driver moves charge through C_GD (Q_GD = 34 nC).
 So for the gate driver, use Q_G:
 
 - **Average gate-drive power:** `P = Q_G × ΔV_GS × f_sw`. At 0/18 V and 20 kHz: 130 nC × 18 V × 20 kHz ≈ 47 mW per
@@ -39,9 +39,10 @@ Capacitances are **not constant**: they shrink as V_DS rises. 168 pF is the valu
 
 - **Energy lost at every hard turn-on:** the charge on Coss is dumped through the FET's own channel. **E_oss = 107 µJ**
   at 1000 V. At 20 kHz that alone is about 2 W per FET. (It's already included in the datasheet's E_on.)
-- **Dead-time transitions:** during dead time, the load current swings the switch node by charging one FET's Coss and
-  discharging the other's. Time ≈ `2 × Q_oss / I_load`, with **Q_oss = 294 nC**. At 20 A: ≈ 29 ns. At 2 A: ≈ 290 ns,
-  longer than a typical dead time, so at light load the node hasn't finished swinging when the next FET turns on.
+- **Dead-time transitions:** load current in the right direction swings the node by charging one FET's Coss and
+  discharging the other's. For roughly constant current, time ≈ `(Q_oss,high + Q_oss,low) / |I_load|`. Use the charge
+  over the same bus-voltage swing for both FETs. For example, with an assumed 300 nC per device, the swing takes about
+  30 ns at 20 A or 300 ns at 2 A.
 
 ### Crss: the gate kick
 A fast drain edge pushes current through C_GD into the gate of the FET that's meant to stay off:
@@ -54,19 +55,20 @@ gate-loop inductance matters.
 - **Gate-driver sizing:** the driver's peak current, its supply's average current, and its supply caps all come from
   Q_G, not Ciss.
 - **Switching loss** (Coss energy, plus the Miller-plateau time) sets how hot the FET runs at a given switching frequency.
-- **Dead time** has to cover the Coss swing at the lowest load current you care about, not just the gate delays.
+- **Dead time** prevents overlap. If you also want the Coss swing to finish before turn-on, check the load-current
+  direction and how long the swing takes at light load.
 - **Parallel parts add capacitance.** An anti-parallel diode adds its own capacitance to Coss (below).
 
 ## In our designs
 - **Adding an anti-parallel SiC Schottky** across each FET relieves its internal body diode. Example: Luminus
   **ASA050V170B5**, 1700 V / 50 A (preliminary datasheet Rev 00), across the FET above:
-  - The FET's body diode drops **4.2 V typ at 69.1 A** (Table 6 p.7). The Schottky drops **1.40 V typ at 50 A**, so during
-    dead time it takes the current at about a third of the loss.
+  - The FET's body diode is specified at **4.2 V typ at 69.1 A** (Table 6 p.7). The Schottky is specified at
+    **1.40 V typ at 50 A**. Use their forward curves at the same current and temperature to estimate current
+    sharing and conduction loss during dead time.
   - The FET's body diode is rated **108 A continuous at 25 °C case, 59 A at 100 °C** (Table 5 p.6). Check that rating
     before assuming you need the extra diode.
-  - **Cost:** the Schottky's capacitive charge **Q_C = 360 nC at 1200 V** (more than the FET's own Q_oss of 294 nC at
-    1000 V) and **E_C = 151 µJ**. Adding it roughly doubles the switch node's capacitance: more turn-on loss and slower
-    dead-time swings. That trade is the real decision.
+  - **Cost:** the Schottky adds junction capacitance and can slow the node swing or increase hard-switching loss.
+    Its datasheet gives **Q_C = 360 nC at 1200 V**. Compare charge for both parts over the same reverse-voltage swing.
 
 ## Related
 - [[MOSFETs as Power Switches]]: read this first if FET circuits confuse you
@@ -79,7 +81,7 @@ gate-loop inductance matters.
 - Why is `Q_G = 130 nC` bigger than `Ciss × 18 V = 87 nC`? Where does the extra charge go?
 - Gate-drive power at 0/18 V, 50 kHz, for the 6 FETs of a 3-phase inverter?
 - Why use C_o(tr) = 368 pF and not Coss = 168 pF to estimate the dead-time swing?
-- At what load current does the switch node take longer than 100 ns to swing (FET only, then FET + Schottky)?
+- With 300 nC per FET and current in the required direction, what load current is needed for a 100 ns swing?
 - A drain edge of 80 V/ns on the low-side FET: how much current does Crss push into its gate? What keeps it off?
 
 ## My notes

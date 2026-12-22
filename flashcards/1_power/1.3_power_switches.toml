@@ -7,7 +7,7 @@ priority = 2
 guid = "PcP*C=bt>}"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "A single P-FET high-side switch is off. How can current still flow through it?"
-back = "Backwards, through the body diode, whenever the load side is higher than the supply. Two FETs back to back block both ways."
+back = "From load to supply if the load voltage is high enough to forward-bias the body diode. Two back-to-back FETs block in both directions when off."
 
 [[card]]
 guid = "l|t(hp_2ZI"  # permanent Anki ID: don't edit or copy
@@ -23,7 +23,7 @@ back = "The gate is measured against the source, which is at 12 V. GPIO high sti
 [[card]]
 guid = "z?4k]Y;e1:"  # permanent Anki ID: don't edit or copy
 front = "You cut a chip's supply, but its rail stays up. Which path is easy to miss?"
-back = "A signal line still driven high, through the chip's input protection diode into its supply rail."
+back = "A signal still driven high can feed the rail through an input clamp diode, if that pin has a clamp to the supply."
 
 [[card]]
 guid = "OaJ)p@m9wD"  # permanent Anki ID: don't edit or copy
@@ -41,14 +41,14 @@ extra = "Crss is the Miller capacitance, gate to drain."
 guid = "cz1hDVbaT6"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Average gate-drive power of one MOSFET?"
-back = "P = Q_G × ΔV_GS × f_sw"
+back = "P ≈ Q_G × ΔV_GS × f_sw for a conventional driver. Use gate charge for the actual voltage swing and switching conditions."
 extra = "IMZC140R011M2H: 130 nC × 18 V × 20 kHz ≈ 47 mW. Use Q_G, not Ciss × ΔV."
 
 [[card]]
 guid = "u$/jy4&/dX"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Why is Q_G bigger than Ciss × ΔV_GS?"
-back = "The Miller plateau: while the drain swings, the gate current charges C_GD through the whole drain voltage swing (Q_GD)."
+front = "Why can Q_G exceed Ciss × ΔV_GS?"
+back = "Ciss is a small-signal value at one bias. During the Miller plateau, the drain voltage changes while charge Q_GD flows through the gate-drain capacitance."
 extra = "IMZC140R011M2H: Ciss × 18 V = 87 nC, Q_G = 130 nC, Q_GD = 34 nC."
 
 [[card]]
@@ -61,22 +61,22 @@ extra = "IMZC140R011M2H: Coss 168 pF at 1000 V, C_o(tr) 368 pF over 0–1000 V."
 [[card]]
 guid = "klGu<Rgf31"  # permanent Anki ID: don't edit or copy
 priority = 2
-front = "Time for the load current to swing a half-bridge switch node during dead time?"
-back = "t ≈ 2 × Q_oss / I_load"
-extra = "Both FETs' Coss swing. 294 nC: 29 ns at 20 A, 290 ns at 2 A. Light load can outlast the dead time."
+front = "During dead time, what sets the half-bridge node's swing time if the load current flows in the required direction?"
+back = "t ≈ (Q_oss,high + Q_oss,low) / |I_load| for approximately constant current. Use each FET's charge over the bus-voltage swing."
+extra = "One output capacitance charges as the other discharges. At light load the transition may still be in progress at turn-on."
 
 [[card]]
 guid = "wMyYh.]|qo"  # permanent Anki ID: don't edit or copy
 priority = 2
 front = "Anti-parallel SiC Schottky across a SiC MOSFET: what it gains, what it costs?"
-back = "Gains: dead-time current at ~1.4 V instead of the body diode's ~4 V. Costs: its capacitance adds to Coss (more turn-on loss, slower switch-node swing)."
-extra = "ASA050V170B5: Q_C 360 nC at 1200 V vs the FET's Q_oss 294 nC."
+back = "A lower forward drop can reduce diode conduction loss during dead time. Its junction capacitance adds charge to move, which can slow the switch-node swing and raise hard-switching loss."
+extra = "Compare both diodes' forward drops at the same current and temperature, and their capacitive charge at the same reverse voltage."
 
 [[card]]
 guid = "v6f@xf+`+T"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "What is a Kelvin connection?"
-back = "A separate, current-free sense or return wire joined right at the device pin, so the power path's I·R and L·di/dt drops stay out of the small signal's loop."
+back = "A separate sense or return connection at the device terminal that avoids sharing the load-current path. A gate-driver Kelvin return still carries gate current."
 
 [[card]]
 guid = "wd*L.y/Z;~"  # permanent Anki ID: don't edit or copy

@@ -14,20 +14,20 @@ zig-zags through every ball:
 pad─ball═ball─pad─ball═ball─pad ...   (═ inside the package, ─ on the board)
 ```
 
-Put a meter on the two ends: low resistance = every joint in the chain is good. One unsoldered ball (an **open**)
-breaks the chain.
+Put a meter on the two ends. One unsoldered ball (an **open**) breaks the intended chain. A low resistance reading
+shows a conducting path, which can also include unintended bridges.
 
-**The weakness: a plain chain finds opens, not shorts.** A solder **bridge** (short) between two neighbouring balls in
-the same chain just skips part of the chain: the reading drops a little or not at all. You'd never notice.
+**A continuity check on one chain can miss shorts.** A solder bridge between balls in the same chain can bypass
+part of it while the meter still shows continuity.
 
 Ways to catch shorts too:
 - **Interleaved chains.** Split the balls into several chains so that **neighbouring balls are always on different
   chains** (e.g. by row and column parity: four chains). A bridge between neighbours then shows as continuity between
   two chains that should be isolated. Measure every chain-to-chain pair.
 - **Taps.** Test pads along a chain (e.g. one per row) shorten the search for where an open or short is.
-- **Resistor ladder:** put **binary-weighted
-  resistors** (R, 2R, 4R, ...) in the chain between ball groups. A bridge shorts out a particular set of resistors, so
-  the change in the end-to-end reading identifies **exactly where** the bridge is. (Suggested, not yet tried.)
+- **Resistor ladder:** put **binary-weighted resistors** (R, 2R, 4R, ...) in the chain between ball groups. A single
+  low-resistance bridge can bypass a distinguishable set of resistors, narrowing the search to those groups.
+  This proposed method requires a check of resistor tolerances and measurement resolution.
 
 ## Why it matters
 Proving the process (paste, stencil, placement, profile) on cheap dummies is far cheaper than finding a bad joint on a
