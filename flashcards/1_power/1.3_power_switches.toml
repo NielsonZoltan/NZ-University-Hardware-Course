@@ -1,7 +1,34 @@
 deck = "1 Power::1.3 Power Switches"
-description = "MOSFET capacitances, gate charge, Coss and dead time, anti-parallel diodes. Notes: [[MOSFET Capacitances and Gate Charge]], [[Kelvin Connections]]"
+description = "MOSFETs as switches, capacitances, gate charge, Coss and dead time, anti-parallel diodes. Notes: [[MOSFETs as Power Switches]], [[MOSFET Capacitances and Gate Charge]], [[Kelvin Connections]]"
 tags = ["power", "switching"]
 priority = 2
+
+[[card]]
+guid = "PcP*C=bt>}"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "A single P-FET high-side switch is off. How can current still flow through it?"
+back = "Backwards, through the body diode, whenever the load side is higher than the supply. Two FETs back to back block both ways."
+
+[[card]]
+guid = "l|t(hp_2ZI"  # permanent Anki ID: don't edit or copy
+priority = 1
+front = "Why isn't V_GS(th) the gate voltage to design for?"
+back = "It's where the FET only starts to conduct. Use a gate voltage at which the datasheet specifies R_DS(on)."
+
+[[card]]
+guid = "L$^9{_^r>B"  # permanent Anki ID: don't edit or copy
+front = "Why can't a 3.3 V GPIO turn off a P-FET switching a 12 V rail?"
+back = "The gate is measured against the source, which is at 12 V. GPIO high still leaves V_GS at about −8.7 V, so it stays on."
+
+[[card]]
+guid = "z?4k]Y;e1:"  # permanent Anki ID: don't edit or copy
+front = "You cut a chip's supply, but its rail stays up. Which path is easy to miss?"
+back = "A signal line still driven high, through the chip's input protection diode into its supply rail."
+
+[[card]]
+guid = "OaJ)p@m9wD"  # permanent Anki ID: don't edit or copy
+front = "Enabling a rail makes the board reset. What's a likely cause, and the fix?"
+back = "Inrush into the rail's empty capacitors pulls the supply down. Turn on more slowly: I = C × dV/dt."
 
 [[card]]
 guid = "pi[>To$4u>"  # permanent Anki ID: don't edit or copy

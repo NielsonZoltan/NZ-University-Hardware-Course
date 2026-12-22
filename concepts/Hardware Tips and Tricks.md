@@ -25,6 +25,8 @@ full note when there is one.
   → [[Decoupling Capacitors]]
 
 ## Power
+- **An off MOSFET still conducts one way.** Its body diode can feed power back into a dead supply. Draw the diode in before
+  trusting the switch. → [[MOSFETs as Power Switches]]
 - **Count the LDO's heat, not just its current.** Power in an LDO ≈ (V_in − V_out) × I. A 500 mA part in a 2×2 mm
   package can overheat long before 500 mA. → [[LDO vs Buck - Heat and Efficiency]]
 - **Keep the reset net's capacitance small.** STM32N6 NRST: ≤ 10 nF total, or internal resets don't reach the flash's
