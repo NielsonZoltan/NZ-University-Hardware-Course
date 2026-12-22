@@ -21,15 +21,14 @@ wall, whose cross-section is about
 
 $$A_{barrel} \approx \pi \cdot d_{hole} \cdot t_{plating}$$
 
-So a **bigger hole** (or thicker plating) carries more current. A bigger *diameter* with the same hole does not. For
-more current, put vias **in parallel**.
+So a **bigger hole** or thicker plating gives the barrel more copper area and lowers its resistance. A bigger pad
+with the same hole leaves barrel area unchanged. For more capacity, put vias **in parallel**.
 
 **Worked example** (0.30 mm hole, 18 µm plating assumed, 1.6 mm board):
 - A = π × 0.30 × 0.018 ≈ 0.017 mm² ≈ 26 mil².
 - Resistance: R = ρL/A = 1.72e-8 × 1.6e-3 / 1.7e-8 ≈ **1.6 mΩ**.
-- Current, using the [[Trace Current Capacity]] formula with the inner-layer k = 0.024 (conservative: a short via tied to
-  planes runs cooler than a buried trace): ΔT 10 °C ≈ **0.7 A**, ΔT 20 °C ≈ **1.0 A**.
-- Same plating, 0.25 mm hole ≈ 0.62 A; 0.20 mm ≈ 0.53 A at 10 °C.
+- Use the barrel resistance to estimate voltage drop and I²R loss. Temperature rise depends on the surrounding copper,
+  layer connections and cooling. A trace-width formula alone does not establish a via current rating.
 
 **Aspect ratio** = board thickness ÷ hole diameter. Plating solution must flow down the hole, so narrow, deep holes
 plate thinner in the middle. 1.6 mm / 0.20 mm = 8:1; 1.6 / 0.30 ≈ 5.3:1. Lower is easier to plate evenly. This is one
@@ -41,10 +40,8 @@ does. Fabs state a minimum: "via diameter ≥ hole + 0.1 mm, 0.15 mm preferred" 
 ## Why it matters
 - **Current:** a power path that changes layer through one small via can be the hottest, highest-resistance point on
   the rail. Count the vias at each layer change, not just on the whole net.
-- **Cost:** fab pricing has hole-size thresholds. At JLCPCB, choosing any via hole below 0.3 mm on the order form adds a
-  via fee and forces a 4-wire Kelvin test and plugged vias (quote form checked 2026-12-02). Their help
-  text says 0.2 mm holes are free at ≥ 0.45 mm diameter on multilayer boards, but the quote form doesn't offer that
-  combination: **trust the quote form, not the help text.**
+- **Cost:** fab pricing has hole-size thresholds. JLCPCB's quote help lists 0.20 mm holes with pads ≥ 0.45 mm for
+  applicable multilayer orders without a surcharge. Check the actual layer count and available via option for your order.
 - **Density:** a BGA at 0.8 mm pitch only fits a 0.45 mm via between balls (see [[BGA Fan-out and Escape Routing]]),
   so the hole is what gives: 0.45 / 0.30 leaves a 0.075 mm ring.
 
@@ -57,7 +54,7 @@ does. Fabs state a minimum: "via diameter ≥ hole + 0.1 mm, 0.15 mm preferred" 
 - A bigger via *diameter* (0.45 → 0.50) in a 0.8 mm BGA field brings no current benefit, and it doesn't fit.
 
 ## Related
-- [[Trace Current Capacity]]: the IPC formula used for the barrel
+- [[Trace Current Capacity]]: voltage drop and temperature rise in surrounding traces
 - [[BGA Fan-out and Escape Routing]]: the dog-bone via and its size limit
 - [[PCB Stack-up]]: board thickness sets via length and aspect ratio
 
@@ -72,7 +69,6 @@ does. Fabs state a minimum: "via diameter ≥ hole + 0.1 mm, 0.15 mm preferred" 
 
 
 ## Sources
-- IPC-2221B Section 6.2 (current vs cross-section, the formula reused for the barrel).
-- JLCPCB PCB capabilities page and the order form's "Min via hole size/diameter" help text (read
-  2026-11-23; quote checked 2026-12-02).
+- [TI SLVA959B, §3.1, Via Current Capacity](https://www.ti.com/lit/an/slva959b/slva959b.pdf).
+- [JLCPCB quote form, Min via hole size/diameter help](https://cart.jlcpcb.com/quote).
 - Plating thickness 18-25 µm: typical fab values (assumed 18 µm above; IPC-6012 sets the class minimums, not read here).

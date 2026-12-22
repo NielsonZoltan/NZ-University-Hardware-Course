@@ -6,8 +6,8 @@ priority = 2
 [[card]]
 guid = "wD3H|{&*Mo"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "Signal speed on FR-4 (Dk ≈ 4.1)?"
-back = "≈ c / √Dk ≈ 15 cm/ns (about 7 ps per mm)"
+front = "Estimate signal speed in FR-4 stripline with Dk ≈ 4.1. Why may microstrip differ?"
+back = "Stripline speed ≈ c / √Dk ≈ 15 cm/ns, or about 7 ps/mm. Microstrip uses an effective Dk because some of its field is outside the laminate."
 
 [[card]]
 guid = "Mva~&oZ^)S"  # permanent Anki ID: don't edit or copy
@@ -17,8 +17,8 @@ back = "Width, height above the reference plane, dielectric Dk (and microstrip v
 [[card]]
 guid = "ijS67BZ&P]"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "AN5967 14.4 fast-bus rules (applied to XSPI and RMII)?"
-back = "50 Ω ± 10 %, < 120 mm, clock matched to data within ±10 mm, no vias or serpentines on clocks."
+front = "What are ST AN5967 §14.4.3's indicative routing rules for STM32N6 XSPI?"
+back = "50 Ω single-ended, 100 Ω differential for CLK/NCLK, traces under 120 mm, and match the data group within ±10 mm. Keep clock traces away from other signals and avoid vias and clock meanders where possible."
 
 [[card]]
 guid = "Ap]vSj4:zO"  # permanent Anki ID: don't edit or copy
@@ -34,9 +34,8 @@ back = "90 Ω"
 
 [[card]]
 guid = "rV$6K}K$J~"  # permanent Anki ID: don't edit or copy
-priority = 3
-front = "USB high-speed pair routing rules?"
-back = "90 Ω differential, matched within the pair, few vias, solid GND, pairs ≥ 3× trace width apart and away from XSPI."
+front = "How do you keep a USB 2.0 high-speed pair symmetric and avoid crosstalk?"
+back = "Keep the two traces length-matched over a continuous reference plane, use symmetric layer transitions if needed, and keep the pair away from other pairs and fast clocks. Check spacing against the PHY guide and stack-up."
 
 [[card]]
 guid = "ioGS4<JV>!"  # permanent Anki ID: don't edit or copy
@@ -48,4 +47,4 @@ back = "At the driver. Driver impedance + R ≈ Z0 absorbs the reflection when i
 guid = "A;iuw(vQqF"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "Why put 33 Ω on the STM32N6's octal flash clock?"
-back = "DS14791 Table 93 note 3: the 200 MHz DTR timing figures assume 33 Ω on CLK."
+back = "DS14791 Table 93 reports DTR timing under defined test conditions, including a 33 Ω series termination on CLK and NCLK where note 3 applies."

@@ -9,7 +9,7 @@ On a parallel bus (several data lines plus a clock or strobe), the receiver samp
 edge. If one line is much longer, its bit arrives late and may be sampled wrong. **Length matching** makes the lines
 nearly the same electrical length so their bits arrive together.
 
-- **Skew** = the difference in arrival time. On FR-4 with Dk ≈ 4.1, signals travel ≈ 15 cm/ns, so **1 mm ≈ 7 ps**
+- **Skew** = the difference in arrival time. In FR-4 stripline with Dk ≈ 4.1, signals travel ≈ 15 cm/ns, so **1 mm ≈ 7 ps**
   and 1.27 mm ≈ 8.5 ps (arithmetic from c / √Dk).
 - **Package length** counts too: the wire inside the chip from die to ball differs per ball. Good tools add it.
 - Short lines are lengthened with **serpentines** (meanders, the zig-zags you see on DDR boards). In KiCad: Route →
@@ -25,8 +25,8 @@ board gets only a small share. The tighter the timing, the tighter the match.
   - **DQS, IO0–IO7 and CLK length-matched within 1.27 mm (50 mil), including package length.**
   - **NCS within ±19 mm (750 mil) of CLK.** Chip select changes slowly relative to data, so its rule is loose.
   - 45–55 Ω, no plane gaps under it. Regenerate the length table after placement (Net Inspector; Route → Tune Length).
-- **ST's general rule** (AN5967 Rev 6 14.4): < 120 mm, clock matched to data within ±10 mm, **no vias or serpentines on
-  clocks**. So you lengthen the *data* lines, not the clock.
+- **ST's XSPI guidance** (AN5967 Rev 7 §14.4.3): traces under 120 mm, match the data group within ±10 mm, minimise vias,
+  and avoid clock serpentines.
 - **Placement first:** rotate the MCU so the bus's balls face the memory. Short, parallel runs need far less meandering.
 - **RMII:** group together, similar lengths, the reference clock first and shortest. At 50 MHz the budget is loose.
 
@@ -47,5 +47,5 @@ board gets only a small share. The tighter the timing, the tighter the match.
 
 
 ## Sources
-- ST MB1939 sheet 7 notes; ST AN5967 Rev 6 14.4 (second-hand: not re-read for this note).
+- ST MB1939 sheet 7 notes; [ST AN5967 Rev 7, §14.4.3](https://www.st.com/resource/en/application_note/an5967-getting-started-with-hardware-development-for-stm32n6-mcus-stmicroelectronics.pdf).
 - Bit time and ps-per-mm: arithmetic (Claude). Serpentine practice: general practice, not checked against a source.

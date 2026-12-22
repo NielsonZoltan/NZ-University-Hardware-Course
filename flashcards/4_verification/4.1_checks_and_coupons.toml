@@ -7,7 +7,7 @@ priority = 2
 guid = "B1/ajSdO>t"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Does ERC 0 mean the schematic is connected as intended?"
-back = "No. Diff the netlist pin for pin against the plaintext schematic: two labels that share a name short two nets, and ERC stays clean."
+back = "ERC checks pin and connection rules. An accidentally reused label can merge nets without triggering a violation, so compare actual connectivity against the intended connections."
 
 [[card]]
 guid = "eIl[(8}+E!"  # permanent Anki ID: don't edit or copy
@@ -23,14 +23,14 @@ back = "ERC 0 errors, render reviewed by a person, netlist diff vs plaintext = 0
 [[card]]
 guid = "O<dQDN@M$6"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Why is crosstalk spacing not a DRC rule?"
-back = "It's a post-route study: as live rules it made routing much harder and flooded DRC."
+front = "When does a crosstalk spacing check belong in DRC?"
+back = "Encode an identified clearance requirement as a targeted DRC rule. Use a separate analysis when coupling depends on factors a clearance rule does not capture, such as parallel run length and reference geometry."
 
 [[card]]
 guid = "D_[DfAd:kO"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "What does a single daisy chain detect, and what does it miss?"
-back = "Detects opens; misses shorts (a bridge just skips part of the chain)."
+front = "What can a simple continuity test of one daisy chain miss?"
+back = "An open breaks continuity, but a bridge within the chain can bypass joints and still pass the continuity test."
 
 [[card]]
 guid = "MH|!EM7{y{"  # permanent Anki ID: don't edit or copy
@@ -41,4 +41,4 @@ back = "Neighbouring balls are on different chains, so a bridge shows as continu
 priority = 3
 guid = "Q5Gw=Q@-x7"  # permanent Anki ID: don't edit or copy
 front = "How can a resistor ladder locate a bridge on a daisy-chain coupon?"
-back = "Binary-weighted resistors between ball groups: the change in end-to-end resistance tells exactly where a bridge is."
+back = "Binary-weighted resistors can encode which segments a single low-resistance bridge bypassed. The changed resistance narrows the search to the corresponding groups if the readings are distinguishable."

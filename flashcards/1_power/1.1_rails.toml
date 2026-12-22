@@ -13,8 +13,8 @@ extra = "At steady state, I_in = I_out + I_GND. Subtract output power from input
 [[card]]
 guid = "y}*y_DA5L%"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "Junction temperature from power and θJA?"
-back = "T_J = T_A + P × θJA"
+front = "Estimate steady-state junction temperature from dissipated power and θJA?"
+back = "T_J ≈ T_A + P × θJA. The estimate depends on how closely the board and airflow match the conditions for θJA."
 
 [[card]]
 guid = "C<dCbOj^II"  # permanent Anki ID: don't edit or copy
@@ -24,9 +24,8 @@ back = "P_in = P_out / η; loss = P_in − P_out"
 
 [[card]]
 guid = "Hn6Zw:~NCK"  # permanent Anki ID: don't edit or copy
-priority = 3
-front = "A 500 mA LDO, 5 V → 3.3 V at 0.5 A, θJA 80 °C/W, 85 °C ambient. Is it OK?"
-back = "No: 0.85 W, so T_J ≈ 153 °C, although the current is within the rating. Move load to a buck, or use a package that sheds more heat."
+front = "An LDO rated for 500 mA and T_J ≤ 125 °C supplies 0.5 A from 5 V to 3.3 V. At 85 °C ambient and θJA = 80 °C/W, does it meet the thermal limit?"
+back = "The LDO dissipates about 0.85 W, raising T_J to about 153 °C. Reduce the dissipation or improve the thermal path."
 
 [[card]]
 guid = "HxlgtyADK1"  # permanent Anki ID: don't edit or copy
@@ -38,26 +37,26 @@ extra = "SBVS326A 6.4."
 [[card]]
 guid = "hCGwv7<j-}"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Default decoupling rule for an MCU's supply pins?"
-back = "Datasheet value where given; otherwise 0.1 µF X7R 0402 at every supply pin, one per pin, at the pin, own GND via. Bulk 2 × 10 µF per rail."
+front = "Example MCU decoupling starting point when the vendor gives no values?"
+back = "Start with a local 100 nF ceramic at each supply pin and bulk capacitance on the rail. Check loop inductance, effective capacitance and the regulator's output-capacitance limits."
 
 [[card]]
 guid = "F$?[Qpa0Et"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Which MLCC dielectrics do we allow?"
-back = "X7R or C0G only. No X5R."
-extra = "X5R slips in as a substitute at ordering: check the dielectric code."
+front = "What do the X5R and X7R dielectric codes tell you about an MLCC?"
+back = "Both specify ±15% capacitance change over their temperature range. X5R is rated from −55 to +85 °C and X7R from −55 to +125 °C."
+extra = "Check the part's DC-bias data separately. The temperature code does not specify capacitance under bias."
 
 [[card]]
 guid = "s1M-@*C8dc"  # permanent Anki ID: don't edit or copy
 front = "Why does a 1 µF 6.3 V 0402 MLCC on 3.3 V give less than 1 µF?"
-back = "DC-bias derating: ceramic caps lose capacitance with DC voltage across them."
+back = "DC bias can reduce the effective capacitance of a Class II MLCC such as X7R or X5R. Check the curve for the specific part."
 
 [[card]]
 guid = "zo:u143WlY"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "STM32N6 sequencing rule for VDDA18AON vs VDD (AN5967 3.5)?"
-back = "VDDA18AON may lag VDD by ≤ 250 µs at power-up, and must stay ≤ VDD + 50 mV above 0.6 V."
+back = "At power-up, the VDDA18AON POR crossing may lag the VDD POR crossing by up to 250 µs. Above 0.6 V, keep VDDA18AON within 50 mV above VDD."
 
 [[card]]
 guid = "p2?jZ|fc0O"  # permanent Anki ID: don't edit or copy

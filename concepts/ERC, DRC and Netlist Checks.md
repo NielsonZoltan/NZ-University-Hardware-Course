@@ -36,8 +36,8 @@ knows. A person still has to review intent: "DRC 0 ≠ ready to build" (CHECKLIS
 - **PWR_FLAGs:** on the board's supply input and GND, and on rails fed through a passive or by the MCU's internal
   regulator. Record every ERC warning you accept, with the reason.
 - **DRC at release:** `kicad-cli pcb drc --refill-zones --schematic-parity` → 0 errors, 0 parity, 0 unconnected.
-- **What DRC is *not* for:** proximity / crosstalk spacing is a **post-route study**, never DRC rules. As live rules they
-  flood DRC and hide real errors.
+- **Crosstalk checks:** encode known clearances as targeted DRC rules. Use a separate study to assess coupling when
+  the minimum spacing alone cannot account for parallel run length or the return path.
 - **Audit against datasheets before layout** (LEARNINGS P16). Typical finds: a PWM on a pin the boot ROM drives, too much
   capacitance on reset, unused USB pins left floating, missing supply caps. Checks at release should confirm, not
   discover.
@@ -53,7 +53,7 @@ knows. A person still has to review intent: "DRC 0 ≠ ready to build" (CHECKLIS
 - Give an example of a wiring mistake ERC can't see. What check catches it?
 - What does a PWR_FLAG tell ERC, and when would placing one hide a real problem?
 - What does "schematic parity" mean in a DRC run?
-- Why isn't crosstalk spacing a DRC rule?
+- Which crosstalk concerns can a clearance rule catch, and which need extra analysis?
 - What three steps make a schematic sheet "done"?
 
 ## My notes
@@ -61,4 +61,4 @@ knows. A person still has to review intent: "DRC 0 ≠ ready to build" (CHECKLIS
 
 ## Sources
 - HW-Project-Template LEARNINGS.md: P1, P16, Section 3 (KiCad); CHECKLIST.md Phases 2–3, Gate 3.
-- ERC / DRC definitions: general KiCad practice.
+- [KiCad PCB Editor documentation, Custom Design Rules](https://docs.kicad.org/master/en/pcbnew/pcbnew.html#custom_design_rules).

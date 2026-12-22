@@ -27,8 +27,8 @@ position and function is fixed.
   for a 1.27 mm header or a wire.
 - **0.7 mm drill, 1.1 mm pad**: common 1.27 mm headers have 0.40 mm square pins (0.57 mm across corners); at 0.6 mm
   they jam.
-- **Fab:** JLCPCB castellated option (≥ 0.6 mm half-holes); **ENIG finish**, because JLCPCB plates castellated edges on
-  ENIG only. Panel with a routed frame, tabs and mouse bites; no copper in the tab corners.
+- **Fab:** the example uses the JLCPCB castellated option and ENIG. Check the selected process for allowed finishes
+  and hole dimensions. Panel with a routed frame, tabs and mouse bites; no copper in the tab corners.
 - **Pad order:** a **GND pad after every 8 signal pads**, so every signal has a nearby return; analog grouped; power
   grouped.
 - **No TVS on edge pads** ([[ESD and TVS Protection]]). Carriers must not drive module pins before reset, and keep

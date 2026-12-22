@@ -19,3 +19,9 @@ Vendor documents and standards the notes cite. Examples from our own boards are 
 | ST STM32N6570-DK schematic MB1939-N6570-C02, sheet 7 (MCU) | Reference octal-flash wiring and routing rules | Cited second-hand |
 | IPC-2221B, IPC-2152, IPC-2141, IPC-7525, J-STD-020 / J-STD-033 | Industry standards behind several rules | **Not read**: cited only by name; numbers from them are marked general practice |
 | Henry W. Ott, *Electromagnetic Compatibility Engineering* (Wiley, 2009) | Shielding and filtering | [[Shield Can and Boundary Filtering]] |
+| [ST AN5967 Rev 7 §14.4.3](https://www.st.com/resource/en/application_note/an5967-getting-started-with-hardware-development-for-stm32n6-mcus-stmicroelectronics.pdf) | STM32N6 XSPI routing guidance | [[Controlled Impedance]], [[Length Matching]] |
+| [TI AN-905](https://www.ti.com/lit/an/snla035/snla035.pdf) | Microstrip and stripline propagation delay | [[Controlled Impedance]] |
+| [TI SLVA959B Rev B §3.1](https://www.ti.com/lit/an/slva959b/slva959b.pdf) | Via current capacity and multiple-via layout | [[Vias - Plating, Current and Cost]] |
+| [IPC, The Value of IPC-2152](https://www.ipc.org/system/files/technical_resource/E7%26S22_03.pdf) | Stack-up factors in conductor temperature rise | [[Trace Current Capacity]] |
+| [JLCPCB quote form](https://cart.jlcpcb.com/quote) | Order-specific via and finish options | [[Vias - Plating, Current and Cost]], [[Castellated Modules]] |
+| [KiCad PCB Editor manual, Custom Design Rules](https://docs.kicad.org/master/en/pcbnew/pcbnew.html#custom_design_rules) | Targeted clearance rules | [[ERC, DRC and Netlist Checks]] |

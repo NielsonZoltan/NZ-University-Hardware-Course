@@ -6,7 +6,7 @@ priority = 2
 [[card]]
 guid = "cK111pjceG"  # permanent Anki ID: don't edit or copy
 priority = 1
-front = "Why must a solder joint peak well above the solder's melting point, but not too far above?"
+front = "Why specify both a minimum time above liquidus and a maximum reflow temperature?"
 back = "Every joint has to melt fully and wet, including the slow-heating ones under big parts. Too hot, or too long, damages parts, flux and the board."
 extra = "SAC305 melts from 217 °C to about 220 °C; a typical paste profile peaks near 250 °C. Take the numbers from the paste's datasheet."
 
@@ -38,19 +38,20 @@ back = "Soak 150–175 °C, melting line at 217 °C, peak ≈ 249 °C, about 270
 [[card]]
 guid = "jO^>PBt/M{"  # permanent Anki ID: don't edit or copy
 front = "Four zones of a reflow profile?"
-back = "Preheat/ramp, soak, reflow (above liquidus to peak), cool."
+back = "Ramp/preheat, soak if the paste profile calls for one, reflow above liquidus through the peak and until the joint cools below liquidus, then controlled cooling."
 
 [[card]]
 guid = "dqEIas3_3?"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Reflow rules for a castellated module?"
-back = "Reflowed twice (own build + onto carrier), peak 260 °C, SAC305. Buttons and oscillators allow 2 cycles, so no rework once on a carrier."
+front = "How do you budget reflow cycles when soldering an assembled module onto a carrier?"
+back = "Count the module build, carrier assembly and any planned rework against the limits of the parts on both boards. Set the profile from the solder paste and component temperature limits."
+extra = "In the course example, one module build plus one carrier build uses up a part's two-cycle budget."
 
 [[card]]
 guid = "Js^(?t6f;."  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "TopLine BGA144 dummy: MSL and bake?"
-back = "MSL-3; bake 24 h at 125 °C before soldering."
+front = "What MSL and pre-bake does TopLine drawing 581283 specify for BGA144T.8C-DC128D?"
+back = "MSL 3. The drawing recommends baking for 24 h at 125 °C before soldering."
 
 [[card]]
 guid = "Epx~o.>dK3"  # permanent Anki ID: don't edit or copy

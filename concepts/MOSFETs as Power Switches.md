@@ -42,8 +42,8 @@ only at 5 V and 10 V. At 3.3 V the datasheet promises nothing useful, and a unit
 The **RUM001L02** is specified down to V_GS = 1.2 V, so 3.3 V is comfortable.
 
 ### Back-powering: current through the "off" switch
-A single P-FET high-side switch blocks supply → load. If the load side ever sits higher than the supply, the body
-diode conducts and feeds the supply **backwards**:
+When off, a single P-FET high-side switch blocks supply → load. If the load voltage rises enough above the supply to
+forward-bias the body diode, the diode feeds the supply **backwards**:
 
 ```
           one FET                         two FETs, back to back
@@ -55,7 +55,7 @@ diode conducts and feeds the supply **backwards**:
 
 This happens when a second source is connected to the load side (USB, a battery, a programmer), or when a large
 capacitor there outlives the supply. **Two FETs back to back**, with their diodes facing opposite ways, block both
-directions when off. The cost is twice the R_DS(on).
+directions when off. Their on-resistances add when both are on.
 
 **The other route is through signal pins.** Cut a chip's supply while another chip still drives its input high, and
 current flows through the input's protection diode into the dead chip's supply rail. The rail can sit a diode drop below

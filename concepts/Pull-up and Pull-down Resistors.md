@@ -14,7 +14,7 @@ Common jobs:
 - **Safe default while a chip is in reset.** MCU pins float during reset and boot. A pull-up on a memory's chip select
   (**CS#**, the `#` means active-low) keeps the memory deselected. A pull-down on a regulator's enable keeps it off.
 - **Open-drain outputs.** An **open-drain** output can only pull low; it never drives high. The pull-up makes the
-  high. Several open-drain outputs can share one wire (**wired-OR**): any one of them can pull it low. Interrupt lines
+  high. Several open-drain outputs can share one wire: any one of them can pull it low (**wired-OR of active-low assertions**). Interrupt lines
   (INT#), I2C, and reset lines work this way.
 - **Strap pins.** Boot-mode pins are read at reset; the pull sets the default mode.
 
