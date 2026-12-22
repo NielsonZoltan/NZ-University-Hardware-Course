@@ -10,7 +10,7 @@ of a board, here the MCU and its decoupling capacitors. The frame is soldered to
 the ground plane with vias, so the can, the ring and the plane form a closed metal box around the circuit.
 
 A box only shields if the wires going through its walls don't carry noise in or out. Every signal that crosses the
-wall is a hole in the shield. Mik's rules for those crossings:
+wall is a hole in the shield. Three rules for those crossings:
 
 1. **Cross the wall on an inner layer, not the top.** On an inner layer the trace runs between ground planes
    (stripline), so it passes under the wall without a gap in the can's ground ring. The top-layer ring stays
@@ -62,21 +62,14 @@ wall is a hole in the shield. Mik's rules for those crossings:
   pairs.
 - **Analog inputs:** the RC must suit the ADC. Too much R and the ADC's sampling capacitor can't charge in its
   sampling time. Check the MCU datasheet's maximum source impedance for the sampling time you use.
-- **Parts count:** one R and one C per crossing. On a module with 144 edge pads, that's up to 288 extra parts.
+- **Parts count:** one R and one C per crossing. With 100 crossings, that's up to 200 extra parts.
   Filter the slow and sensitive lines (resets, enables, faults, analog, slow GPIO) and handle the fast ones
   separately.
 
 ## In our designs
-- **MONK modules (Mik, 2026-11-25, under study):** a can over the MCU and its decoupling caps. Signals coming in
-  from the castellations stay off the top layer, then get an RC just inside the wall, or the resistor in a wall
-  notch.
-- **Things to settle before layout:**
-  - which nets get an RC, which stay unfiltered (fast), and which never cross the wall;
-  - can height vs the carrier: the module sits flush on its castellations, so the can only adds height on top;
-  - the ground-ring width and via pitch, from the can maker's recommended footprint;
-  - whether the flash (U301) and the 1.8 V regulator sit inside the can too.
 - Commercial frames and lids come as standard sizes. Pick one that fits the MCU and its decoupling, then lay out
-  the ring from its drawing.
+  the ground ring from its drawing.
+- Before layout, sort every net into filtered, unfiltered (fast), or never crosses the wall.
 
 ## Check yourself
 - Why does a trace through a shield wall defeat the shield, even if the can itself is perfect?
@@ -89,8 +82,6 @@ wall is a hole in the shield. Mik's rules for those crossings:
 
 
 ## Sources
-- Mik (2026-11-25): shield over the decoupling caps, inner-layer entry, series R + C to ground inside the wall,
-  wall notch centred on the resistor.
 - Henry W. Ott, *Electromagnetic Compatibility Engineering* (Wiley, 2009): shielding apertures and filtering at
   the shield boundary. Rule-of-thumb numbers above are general practice (Claude, not checked against a specific
   page); confirm against the can maker's application notes before layout.

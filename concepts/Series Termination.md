@@ -24,22 +24,22 @@ Clocks are the worst case: a ring on a clock edge can be seen as two edges, doub
 resistor near the pin fixes it, but only if the footprint is there before the board is made.
 
 ## In our designs
-- **R305, 33 Ω on XSPI_CLK at U201** (MN-45, Layout Guide 3.8): DS14791 Rev 11 Table 93 note 3 says the 200 MHz DTR
-  timing figures **assume 33 Ω on CLK**. Here the resistor is part of the timing spec, not just damping.
-- **Oscillator output** (Module Standard 5): a 0 Ω series resistor at the oscillator end "is a site for 22–33 Ω
-  damping if the input rings". On the N6 that's R202 at Y201 pin 3 (Layout Guide 3.7).
-- **Debug lines on the series CTI-20 header** (Module Standard 4): TDO through 22 Ω near the MCU (its driver), TCK
-  through 22 Ω near the header (the probe drives TCK). Each resistor sits at its line's driver.
-- **Fewest reels:** 22 Ω is in the series passive set (MS-07), so a damping site costs no new reel.
+- **Octal flash clock on the STM32N6:** DS14791 Rev 11 Table 93 note 3 says the 200 MHz DTR timing figures **assume 33 Ω
+  on CLK**. Here the resistor is part of the timing spec, not just damping. It goes at the MCU.
+- **Oscillator output:** a 0 Ω series resistor at the oscillator end is a site for 22–33 Ω damping if the input rings.
+- **Debug lines on a CTI-20 header:** TDO through 22 Ω near the MCU (its driver), TCK through 22 Ω near the header (the
+  probe drives TCK). Each resistor sits at its line's driver.
+- **Fewest reels:** keep one damping value, such as 22 Ω, among your standard resistors, so a damping site costs no new
+  reel.
 
 ## Related
 - [[Controlled Impedance]]: the Z0 being matched
-- [[Length Matching]]: R305 sits on the matched XSPI bus
+- [[Length Matching]]: the clock resistor sits on the matched bus
 - [[Shield Can and Boundary Filtering]]: a series R with a cap is a filter, not a termination
 
 ## Check yourself
 - Why does series termination go at the driver, not the receiver?
-- Why does the XSPI clock *need* 33 Ω on the N6, beyond just damping?
+- Why does the STM32N6's octal flash clock *need* 33 Ω, beyond just damping?
 - On the CTI-20 header, why is TDO's resistor near the MCU but TCK's near the header?
 - Why put a 0 Ω footprint in series with an oscillator output?
 - What happens to the edge rate at the receiver when you add series R?
@@ -48,7 +48,5 @@ resistor near the pin fixes it, but only if the footprint is there before the bo
 
 
 ## Sources
-- MONK-STM32N6 - Scope and Differences v0.11, MN-45 (citing DS14791 Rev 11 Table 93 note 3).
-- MONK-STM32N6 - Layout Guide v0.11, Sections 3.7 and 3.8.
-- MONK Series - Module Standard v0.2, Sections 4, 5 and 9.1.
+- ST DS14791 Rev 11 Table 93 note 3 (second-hand: not re-read for this note).
 - Reflection and source-matching theory: general practice, not checked against a source.

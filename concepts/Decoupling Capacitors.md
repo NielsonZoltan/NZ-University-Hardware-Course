@@ -31,20 +31,15 @@ Three rules make it work:
   LDO oscillate. That's why you add up a rail's total.
 
 ## In our designs
-- **MONK series rule** (Module Standard 2.2, Landon/Mik 2026-10-27): the datasheet value where the datasheet gives
-  one; otherwise 0.1 µF X7R 0402 at every supply pin. One cap per supply pin, at the pin, with a GND via at the cap
-  pad. Bulk 2 × 10 µF per rail near the MCU. Check each rail's total against the regulator's stable range: the TPS745
-  LDO is stable with 0.47–220 µF.
-- **X7R or C0G only, no X5R** (Module Standard 9). On MONK-F28386D rev 1, X5R substitutes slipped in anyway (Lessons
-  from MONK-F28386D Rev 1, D6): check the dielectric code of every substitute.
-- **MONK-STM32N6** follows ST's table: AN5967 Rev 6 Table 6 (Scope and Differences §10): n × 100 nF per VDD/VDDIOx
-  pin, 4 × 15 µF + 2 Ω / 2.2 nF on VDDCORE, 4.7 µF on V08CAP, 1 µF + 100 nF on VREF+.
-  The 2026-11-24 datasheet audit found the VDDSMPS 2 × 100 nF missing (MN-32): ST asks 2 × 10 µF + 2 × 1 µF +
-  2 × 100 nF there.
-- **Placement priority around the BGA** (MN-22, Layout Guide 2 and 3.5): SMPS loop, VDDSMPS, VDDCORE, VREF+, V08CAP,
-  PMU and ADC caps within 2.5 mm of the chip's body edge; the 100 nF I/O set may sit in a second row (5 mm). The 1 µF
-  set went to 0402 to fit, with DC-bias at 3.3 V still to check.
-- **Flash U301**: 100 nF per VCC/VCCQ ball plus 4.7 µF per part (MN-41, copied from ST's DK, MB1939 sheet 7).
+- **Our rule:** the datasheet value where the datasheet gives one; otherwise 0.1 µF X7R 0402 at every supply pin. One cap
+  per supply pin, at the pin, with a GND via at the cap pad. Bulk 2 × 10 µF per rail near the MCU. Check each rail's
+  total against the regulator's stable range: the TPS745 LDO, for example, is stable with 0.47–220 µF.
+- **X7R or C0G only, no X5R.** X5R substitutes slip in at ordering, so check the dielectric code of every substitute.
+- **Follow the maker's table pin by pin.** For the STM32N6 that's AN5967 Rev 6 Table 6. Audit the schematic against it:
+  a missing pair of 100 nF caps is easy to overlook, and ERC won't say anything.
+- **Placement priority around a BGA:** the switching-regulator loop first, then core, reference and analog caps close to
+  the body edge. The 100 nF I/O caps may sit in a second row.
+- **Flash:** 100 nF per supply ball plus 4.7 µF per part, as on ST's dev kit (MB1939 sheet 7).
 
 ## Related
 - [[Power Sequencing]], [[LDO vs Buck - Heat and Efficiency]]: the rails being decoupled
@@ -62,10 +57,6 @@ Three rules make it work:
 
 
 ## Sources
-- MONK Series - Module Standard v0.2, Sections 2.2 and 9.
-- MONK Series - Lessons from MONK-F28386D Rev 1, D6.
-- MONK-STM32N6 - Scope and Differences v0.11: §10 (decoupling), MN-22, MN-32, MN-41 (citing AN5967 Rev 6 Table 6
-  and ST MB1939 sheet 7).
-- MONK-STM32N6 - Layout Guide v0.11, Sections 2 and 3.5.
+- ST AN5967 Rev 6 Table 6; ST MB1939 sheet 7; TI TPS745 SBVS326A (second-hand: not re-read for this note).
 - Loop inductance, bulk vs small caps, DC-bias and dielectric behaviour: general practice, not checked against a
   source. Check a specific part's DC-bias curve on its maker's site.

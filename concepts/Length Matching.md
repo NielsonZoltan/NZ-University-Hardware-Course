@@ -21,16 +21,14 @@ At 200 MHz DDR (data on both clock edges) a bit lasts 2.5 ns. The chips' setup a
 board gets only a small share. The tighter the timing, the tighter the match.
 
 ## In our designs
-- **Rev 1 XSPI octal flash** (MN-41, Layout Guide 3.8, from ST's DK MB1939 sheet 7):
+- **Octal flash at 200 MHz DDR**, from ST's dev kit (MB1939 sheet 7):
   - **DQS, IO0–IO7 and CLK length-matched within 1.27 mm (50 mil), including package length.**
   - **NCS within ±19 mm (750 mil) of CLK.** Chip select changes slowly relative to data, so its rule is loose.
   - 45–55 Ω, no plane gaps under it. Regenerate the length table after placement (Net Inspector; Route → Tune Length).
-- **ST's general rule** (AN5967 Rev 6 14.4, quoted in Scope §5 Layers row): < 120 mm, clock matched to data within
-  ±10 mm, **no vias or serpentines on clocks**. So you lengthen the *data* lines, not the clock.
-- **Placement first:** U201 was rotated 180° so the XSPI balls face the flash (Layout Guide 3.0). Short, parallel runs
-  need far less meandering.
-- **RMII** (Layout Guide 3.8): "group together, similar lengths", ETH_REF_CLK first and shortest. At 50 MHz the budget
-  is loose.
+- **ST's general rule** (AN5967 Rev 6 14.4): < 120 mm, clock matched to data within ±10 mm, **no vias or serpentines on
+  clocks**. So you lengthen the *data* lines, not the clock.
+- **Placement first:** rotate the MCU so the bus's balls face the memory. Short, parallel runs need far less meandering.
+- **RMII:** group together, similar lengths, the reference clock first and shortest. At 50 MHz the budget is loose.
 
 ## Related
 - [[Controlled Impedance]]: meanders must keep impedance
@@ -43,12 +41,11 @@ board gets only a small share. The tighter the timing, the tighter the match.
 - Why must package length be included for the XSPI match?
 - Why is NCS allowed ±19 mm when data lines get 1.27 mm?
 - Why lengthen data lines rather than the clock?
-- How did rotating U201 help the length match?
+- How does rotating the MCU help the length match?
 
 ## My notes
 
 
 ## Sources
-- MONK-STM32N6 - Scope and Differences v0.11: §5 Layers row (AN5967 Rev 6 14.4), MN-41 (ST MB1939 sheet 7 notes).
-- MONK-STM32N6 - Layout Guide v0.11, Sections 3.0 and 3.8; Rev 1 Memory Options §6.
+- ST MB1939 sheet 7 notes; ST AN5967 Rev 6 14.4 (second-hand: not re-read for this note).
 - Bit time and ps-per-mm: arithmetic (Claude). Serpentine practice: general practice, not checked against a source.

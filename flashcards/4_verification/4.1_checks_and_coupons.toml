@@ -7,7 +7,7 @@ priority = 2
 guid = "B1/ajSdO>t"  # permanent Anki ID: don't edit or copy
 priority = 1
 front = "Does ERC 0 mean the schematic is connected as intended?"
-back = "No. Diff the netlist pin for pin against the plaintext schematic: a label collision once shorted two nets on an ERC-clean board."
+back = "No. Diff the netlist pin for pin against the plaintext schematic: two labels that share a name short two nets, and ERC stays clean."
 
 [[card]]
 guid = "eIl[(8}+E!"  # permanent Anki ID: don't edit or copy
@@ -17,14 +17,14 @@ back = "That a net is driven, when its source is a connector or a passive (ferri
 [[card]]
 guid = "FYQgo_vG)a"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Three steps before a MONK schematic sheet is done?"
+front = "Three steps before a schematic sheet is done?"
 back = "ERC 0 errors, render reviewed by a person, netlist diff vs plaintext = 0."
 
 [[card]]
 guid = "O<dQDN@M$6"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Why is crosstalk spacing not a DRC rule on MONK boards?"
-back = "It's a post-route study (MS-08): as live rules it made routing much harder and flooded DRC."
+front = "Why is crosstalk spacing not a DRC rule?"
+back = "It's a post-route study: as live rules it made routing much harder and flooded DRC."
 
 [[card]]
 guid = "D_[DfAd:kO"  # permanent Anki ID: don't edit or copy
@@ -40,5 +40,5 @@ back = "Neighbouring balls are on different chains, so a bridge shows as continu
 [[card]]
 priority = 3
 guid = "Q5Gw=Q@-x7"  # permanent Anki ID: don't edit or copy
-front = "Andrew's resistor-ladder idea for a daisy-chain coupon?"
+front = "How can a resistor ladder locate a bridge on a daisy-chain coupon?"
 back = "Binary-weighted resistors between ball groups: the change in end-to-end resistance tells exactly where a bridge is."

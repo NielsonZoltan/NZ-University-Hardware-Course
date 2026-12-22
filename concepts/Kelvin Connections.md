@@ -32,11 +32,11 @@ copper's drop is measured as current.
 low side), so power return current doesn't flow through the sense ground and shift its reference.
 
 ## In our designs
-- **MONK Motor Carrier, O-13** (Mik, 2026-12-03, all three): gate-drive returns to the Kelvin-source pin of the
-  IMZC140R011M2H (Infineon CoolSiC, TO-247-4); Kelvin sensing on the inverter shunts into the sigma-delta modulators;
-  a single-point join of sense ground to power ground. Layout rules to be written when the power stage is placed.
-- Same idea at a smaller scale on the MONK module: the buck's feedback divider is taken from the output capacitor, not
-  from the middle of the power trace.
+- On a motor inverter all three apply: gate-drive returns to the FET's Kelvin-source pin, Kelvin sensing on the shunts,
+  and a single-point join of sense ground to power ground. Write them down as layout rules before placing the power
+  stage.
+- Same idea at a smaller scale: take a buck's feedback divider from the output capacitor, not from the middle of the
+  power trace.
 
 ## Related
 - [[MOSFET Capacitances and Gate Charge]]: the gate loop that the Kelvin source keeps clean
@@ -53,8 +53,7 @@ low side), so power return current doesn't flow through the sense ground and shi
 
 
 ## Sources
-- Infineon IMZC140R011M2H datasheet: TO-247-4 package with a separate Kelvin source pin (pin assignment in the
+- Example part, Infineon IMZC140R011M2H datasheet: TO-247-4 package with a separate Kelvin source pin (pin assignment in the
   datasheet's package section).
 - General principle: four-terminal (Kelvin) sensing; L·di/dt numbers above are illustrative (Suggested, Claude,
   2026-12-03), not measured on our hardware.
-- MONK Motor Carrier Scope and Decisions, O-13 (2026-12-03).

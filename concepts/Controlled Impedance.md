@@ -30,16 +30,13 @@ during its rise time, reflections settle before they matter. (general practice, 
 - Fabs sell a tested impedance service (they measure coupons and adjust). It costs extra.
 
 ## In our designs
-- **Target:** AN5967 Rev 6 14.4: **50 Ω ± 10 %** for the fast buses (stated for SDMMC/FMC, applied to XSPI and RMII);
-  < 120 mm long; no vias or serpentines on clocks (Scope §5, Layers row). XSPI 45–55 Ω (ST DK MB1939 sheet 7, MN-41).
-- **MN-35 (approved 2026-11-24): impedance by width, no paid service.** XSPI and RMII are 0.10 mm on L2 and L5:
-  asymmetric stripline (IPC-2141) ≈ 53 Ω against the near plane, ≈ 51 Ω at 1 oz. JLC's published impedance stacks are
-  0.5 oz inner only, so we take the geometry but don't buy the tested ±10 %.
-- **Reference gaps, measured:** `layout_study/ref_check.py` found 30 % of the L2 fast length has neither L1 nor L3
-  solid GND within ±0.2 mm, in gaps ≤ 2.9 mm (BGA and flash via fields), where Z0 rises toward ~85 Ω. Accepted because
-  the gaps are electrically short: "a 1 ns edge spans ~15 cm"; the runs are 25–32 mm.
-- **Firmware link:** set XSPI and RMII GPIO speed no higher than needed (Firmware Notes, MN-35). Slower edges see the
-  gaps as even shorter.
+- **Target:** ST's STM32N6 hardware guide (AN5967 Rev 6 14.4) asks **50 Ω ± 10 %** for fast buses, < 120 mm long, with no
+  vias or serpentines on clocks. ST's own dev kit routes its octal flash at 45–55 Ω (MB1939 sheet 7).
+- **Impedance by width, no paid service.** On short runs we compute the width from the fab's published stack-up
+  (asymmetric stripline, IPC-2141) and don't buy the tested ±10 %.
+- **Look for reference gaps.** A via field punches holes in the planes, and Z0 rises over each hole. Compare the gap with
+  the edge: a 1 ns edge spans about 15 cm, so a 3 mm gap is electrically short. Check it with a script, not by eye.
+- **Firmware link:** set fast-bus GPIO speed no higher than needed. Slower edges see the gaps as even shorter.
 
 ## Related
 - [[PCB Stack-up]]: the geometry that sets Z0
@@ -50,7 +47,7 @@ during its rise time, reflections settle before they matter. (general practice, 
 ## Check yourself
 - In one sentence, what is characteristic impedance?
 - Name three things that set a trace's Z0.
-- Why was a 2.9 mm gap in the reference plane accepted on the N6 board?
+- Why can a 3 mm gap in the reference plane be acceptable with 1 ns edges?
 - How far does an edge travel in 1 ns on FR-4 with Dk ≈ 4.1?
 - Why does a slower GPIO speed setting help signal integrity?
 
@@ -58,7 +55,5 @@ during its rise time, reflections settle before they matter. (general practice, 
 
 
 ## Sources
-- MONK-STM32N6 - Scope and Differences v0.11: §5 Layers row, MN-35, MN-41 (citing AN5967 Rev 6 14.4, IPC-2141, ST
-  MB1939 sheet 7).
-- MONK-STM32N6 - Layout Guide v0.11, checklist row 7; Firmware Notes (fast I/O speed).
+- ST AN5967 Rev 6 14.4; ST MB1939 sheet 7; IPC-2141 (second-hand: not re-read for this note).
 - Transmission-line definitions and the one-sixth rule: general practice, not checked against a source.

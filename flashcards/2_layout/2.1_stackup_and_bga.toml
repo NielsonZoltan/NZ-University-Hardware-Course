@@ -6,8 +6,8 @@ priority = 2
 [[card]]
 guid = "DJ79iYFVL4"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "MONK-STM32N6 6-layer stack-up, L1 to L6?"
-back = "L1 GND + stubs; L2 fast signals; L3 GND + slow signals; L4 power trees; L5 slow + analog; L6 GND (masked)."
+front = "A 6-layer stack-up for a BGA MCU with fast buses, L1 to L6?"
+back = "L1 GND + stubs; L2 fast signals; L3 GND; L4 power; L5 slow + analog; L6 GND (masked)."
 
 [[card]]
 guid = "B/JR0dh.>?"  # permanent Anki ID: don't edit or copy
@@ -34,13 +34,13 @@ back = "The digital one (2 vias, outside the BGA). Analog never hops."
 [[card]]
 guid = "zL!hdLKQ&s"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "MONK castellation drill and pad (MS-09), and why?"
+front = "Our castellation drill and pad for a 1.27 mm edge, and why?"
 back = "0.7 mm drill, 1.1 mm pad, 1.27 mm pitch: 1.27 mm header pins (0.57 mm across corners) jam at 0.6 mm."
 
 [[card]]
 guid = "I%7!cG]:FC"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Which board finish do MONK castellations need at JLCPCB, and why?"
+front = "Which board finish do castellations need at JLCPCB, and why?"
 back = "ENIG: JLCPCB plates castellated edges on ENIG only."
 
 [[card]]
@@ -69,6 +69,6 @@ back = "Board thickness ÷ hole. Narrow deep holes plate thinner in the middle: 
 [[card]]
 guid = "O^Q%Wx9!Ue"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "JLCPCB: smallest via hole with no surcharge (MS-11)?"
-back = "0.30 mm hole with ≥ 0.40 mm diameter. Any smaller hole on the order form adds a via fee + Kelvin test + plugging (~$51)."
+front = "JLCPCB: smallest via hole with no surcharge?"
+back = "0.30 mm hole with ≥ 0.40 mm diameter. Any smaller hole on the order form adds a via fee + Kelvin test + plugging."
 

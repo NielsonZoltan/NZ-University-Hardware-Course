@@ -42,21 +42,19 @@ does. Fabs state a minimum: "via diameter ≥ hole + 0.1 mm, 0.15 mm preferred" 
 - **Current:** a power path that changes layer through one small via can be the hottest, highest-resistance point on
   the rail. Count the vias at each layer change, not just on the whole net.
 - **Cost:** fab pricing has hole-size thresholds. At JLCPCB, choosing any via hole below 0.3 mm on the order form adds a
-  via fee and forces a 4-wire Kelvin test and plugged vias (about $51 on a small 6-layer order, 2026-12-02). Their help
+  via fee and forces a 4-wire Kelvin test and plugged vias (quote form checked 2026-12-02). Their help
   text says 0.2 mm holes are free at ≥ 0.45 mm diameter on multilayer boards, but the quote form doesn't offer that
   combination: **trust the quote form, not the help text.**
 - **Density:** a BGA at 0.8 mm pitch only fits a 0.45 mm via between balls (see [[BGA Fan-out and Escape Routing]]),
   so the hole is what gives: 0.45 / 0.30 leaves a 0.075 mm ring.
 
 ## In our designs
-- **MS-11 (Landon 2026-12-02):** every MONK via hole ≥ 0.30 mm. Series vias 0.45/0.30 (BGA dog-bone), 0.50/0.30
-  (default), 0.60/0.30, 0.80/0.40; minimum hole 0.30 mm so DRC flags a surcharge via; minimum via annular ring
-  0.10 → 0.075 mm (JLCPCB's preferred margin). Was 0.45/0.20 + 0.50/0.25.
-- **MONK-STM32N6-VFBGA178:** 772 vias converted to 0.30 mm holes, DRC clean. Loading check: VDDCORE 1.2 A over 10 vias,
-  +3V3 over 22, fine. +1V8_SMPS has single-via layer changes carrying up to 0.76 A (about the conservative 10 °C
-  figure), so a second via went in beside the busiest one.
-- Bigger via *diameter* (0.45 → 0.50) was tried and gave 499 clearance errors in the BGA field: no current benefit, and
-  it doesn't fit.
+- **House rule: every via hole ≥ 0.30 mm.** Our sizes are 0.45/0.30 (BGA dog-bone), 0.50/0.30 (default), 0.60/0.30 and
+  0.80/0.40. Set the minimum hole to 0.30 mm so DRC flags a surcharge via, and the minimum via annular ring to 0.075 mm
+  (JLCPCB's preferred margin).
+- **Check single-via layer changes.** A rail can have plenty of vias in total and still squeeze through one of them. Add a
+  second via beside the busiest.
+- A bigger via *diameter* (0.45 → 0.50) in a 0.8 mm BGA field brings no current benefit, and it doesn't fit.
 
 ## Related
 - [[Trace Current Capacity]]: the IPC formula used for the barrel
@@ -68,14 +66,13 @@ does. Fabs state a minimum: "via diameter ≥ hole + 0.1 mm, 0.15 mm preferred" 
 - Why doesn't a bigger via diameter (same hole) carry more current? What does?
 - Work out the barrel cross-section of a 0.30 mm hole with 20 µm plating, in mm².
 - What is aspect ratio, and why is 8:1 harder for the fab than 5:1?
-- What did the JLCPCB quote form charge for a 0.2 mm hole, and why was the help text misleading?
+- Why trust a fab's quote form over its help text on small holes?
 
 ## My notes
 
 
 ## Sources
 - IPC-2221B Section 6.2 (current vs cross-section, the formula reused for the barrel).
-- JLCPCB PCB capabilities page and the order form's "Min via hole size/diameter" help text (fab profile
-  `fab/jlcpcb-6layer.toml`, read 2026-11-23; quote checked 2026-12-02).
+- JLCPCB PCB capabilities page and the order form's "Min via hole size/diameter" help text (read
+  2026-11-23; quote checked 2026-12-02).
 - Plating thickness 18-25 µm: typical fab values (assumed 18 µm above; IPC-6012 sets the class minimums, not read here).
-- MONK-Infra MS-11 (Module Standard Section 12); MONK-STM32N6-VFBGA178 `hardware/monk/layout_study/README.md` (2026-12-02).

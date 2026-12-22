@@ -24,34 +24,29 @@ switching regulator's output.
     removing it. Check the filtered rail at bring-up.
 
 ## In our designs
-- **Series block** (Module Standard 2, Reusable Blocks B1–B5): +3V3 → FB101 (BLM18KG601SN1D) → analog rail, with caps
-  each side. The F28386D rev-2 plan notes "Check +3V3A for LC peaking at bring-up" (Lessons, rev-2 reel table).
-- **MONK-STM32N6** (Layout Guide 3.6): FB201 (+1V8_SMPS → VDDA18PMU) and FB202 (+1V8_AON → VDDA18ADC), caps on the
-  ball side. The ADC supply is kept away from switch nodes on every layer.
-- **MN-45c (2026-11-25): +1V8_IO through FB203.** The octal flash and VDDIO3 needed 1.8 V. The options were a third
-  LDO or a branch off the existing 3 A buck. The +3V3 LDO was already over budget
-  ([[LDO vs Buck - Heat and Efficiency]]), so +1V8_IO = +1V8_SMPS through FB203, the same BLM18KG601SN1D part as
-  FB201/FB202 (one reel). It's kept off +1V8_AON, which feeds the PLL, HSE, ADC and USB analog.
-- One part number for every bead on the board follows the fewest-reels rule (MS-07).
+- **Analog branch:** digital rail → bead → analog rail, with caps each side. Check the filtered rail for LC peaking at
+  bring-up.
+- **Caps on the load side** go at the pin, and the filtered rail stays away from switch nodes on every layer.
+- **A bead instead of a third regulator.** When a chip's I/O bank needs 1.8 V and a buck already makes 1.8 V with current
+  to spare, a bead makes a cleaner branch without the heat of another LDO
+  ([[LDO vs Buck - Heat and Efficiency]]). Don't tie the noisy I/O branch to the rail that feeds the PLL, clock and ADC.
+- Use one part number for every bead on the board where you can (fewest reels).
 
 ## Related
 - [[Decoupling Capacitors]]: the C in the pi filter
 - [[Power Sequencing]]: the branch inherits its parent rail's timing
-- [[I-O Voltage Domains|I/O Voltage Domains]]: why VDDIO3 needed its own 1.8 V
+- [[I-O Voltage Domains|I/O Voltage Domains]]: why an I/O bank may need its own 1.8 V
 - [[Shield Can and Boundary Filtering]]: the same "filter at the boundary" idea for signals
 
 ## Check yourself
 - Why does a ferrite bead let DC through but not 100 MHz noise?
-- Why is a bead branch better than a third LDO for +1V8_IO, and what does it *not* give you that an LDO would?
+- Why can a bead branch beat a third LDO for a 1.8 V I/O rail, and what does it *not* give you that an LDO would?
 - What is LC peaking and how would you spot it on a scope?
-- Why keep +1V8_IO off +1V8_AON even though both are 1.8 V?
+- Why keep a 1.8 V I/O rail apart from the 1.8 V analog rail?
 
 ## My notes
 
 
 ## Sources
-- MONK Series - Module Standard v0.2, Section 2; Reusable Blocks v0.1, B1–B5 (FB101).
-- MONK Series - Lessons from MONK-F28386D Rev 1, rev-2 reel table (LC peaking check).
-- MONK-STM32N6 - Layout Guide v0.11, Section 3.6; Scope and Differences v0.11, MN-45c.
-- Murata BLM18KG series datasheet ENFA0003 (NZ Datasheets, Magnetics): the part's curves. Not read for this note.
+- Murata BLM18KG series datasheet ENFA0003: the part's curves. Not read for this note.
 - Bead behaviour, DC derating, LC peaking: general practice, not checked against a source.

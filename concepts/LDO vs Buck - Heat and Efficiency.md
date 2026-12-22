@@ -37,31 +37,24 @@ An LDO's **current rating isn't its real limit**. A 500 mA LDO in a 2 × 2 mm pa
 voltage drop is large. Always check watts, then temperature.
 
 ## In our designs
-**Worked example: MONK-STM32N6 rev 1 +3V3 (MN-45c, 2026-11-25).**
-- U101 is a TPS745 LDO, 500 mA, 5 V in, 3.3 V out. Its WSON-6 (DRV) package has θJA = 80.3 °C/W (SBVS326A 6.4, as
-  quoted in `parts/RECHECK.md` P-01).
-- The part search P-01 set a limit: **0.6 W at 85 °C ambient** (judgement: keeps T_J ≤ 125 °C).
-- Rev 1 added a 1.8 V-capable octal flash, two USB PHYs and more I/O. Estimated +3V3 load (Claude, estimates):
-  ~400 mA typical, ~540 mA worst.
-- Worst case: (5.0 − 3.3) V × 0.54 A ≈ **0.92 W**. Over the 0.6 W limit, and over the part's 500 mA rating too.
-  T_J ≈ 85 + 0.92 × 80.3 ≈ 159 °C at 85 °C ambient. Too hot.
-- Fix: the flash and VDDIO3 moved to a new **+1V8_IO** rail, taken from the 3 A +1V8_SMPS buck through a ferrite
-  (FB203). The buck's worst-case load was 757 mA (Scope §10), so it has room, and a buck wastes far less.
-- Note the numbers: 40 °C of allowed rise ÷ 80.3 °C/W ≈ 0.5 W. So with the TPS745 alone, 0.6 W at 85 °C is already
-  marginal. RECHECK P-01 records that the 85 °C rule was relaxed to lab ambient (Landon 2026-11-24): 0.51 W at 300 mA
-  gives T_J ≈ 126 °C at 85 °C, ≈ 66 °C at 25 °C.
+**Worked example: a 500 mA LDO, 5 V in, 3.3 V out**, in a 2 × 2 mm package with θJA = 80 °C/W (the TPS745 in WSON-6 is
+80.3, SBVS326A 6.4).
+- At the full 0.5 A: (5.0 − 3.3) V × 0.5 A = **0.85 W**. At 85 °C ambient, T_J ≈ 85 + 0.85 × 80 ≈ **153 °C**. Too hot,
+  although the current is within the rating.
+- What it can really do: 40 °C of allowed rise ÷ 80 °C/W = **0.5 W**, so about 0.29 A at 85 °C ambient.
+- Fix: move a load that can run at 1.8 V onto a buck with current to spare, through a ferrite if it needs a cleaner rail
+  ([[Ferrite Beads]]). A buck wastes far less.
+- Do this budget again whenever a part is added. Loads creep up between revisions.
 
-**Series choices** (Module Standard 2):
-- 3.3 V from an LDO because it's quiet enough for the analog rail. Heat at 5.25 V in: (5.25 − 3.3) × 0.22 A ≈ 0.43 W,
-  about 35 °C of rise.
-- The core rail from a buck fed from VIN, not from the LDO, "so the core current isn't burnt in the LDO": 0.5 A ×
-  2.1 V ≈ 1 W.
-- Buck hot loop ≤ 3 mm, switch node short with nothing under it on any layer (Layout Guide 3.1, from TPS62850x
-  SLUSEC8C 9.5). LDO thermal pad to GND copper, vias around it, not in it (Layout Guide 3.2).
+**Choices we make:**
+- 3.3 V from an LDO when the load is small and the rail also feeds analog, because it's quiet.
+- The core rail from a buck fed from the board's input, not from the LDO, so the core current isn't burnt in the LDO.
+- Buck hot loop ≤ 3 mm, switch node short with nothing under it on any layer (from TPS62850x SLUSEC8C 9.5). LDO thermal
+  pad to GND copper, vias around it, not in it.
 
 ## Related
 - [[Power Sequencing]]: which rail comes up first
-- [[Ferrite Beads]]: how +1V8_IO is branched from the buck
+- [[Ferrite Beads]]: how a quiet rail is branched from a buck
 - [[Trace Current Capacity]]: the copper that carries the current
 - [[Decoupling Capacitors]]
 - Lab: [[Lab 2 - LDO Heat and Supply Ripple]]
@@ -71,16 +64,12 @@ voltage drop is large. Always check watts, then temperature.
 - An LDO makes 3.3 V from 5 V at 200 mA. How many watts does it burn? What efficiency is that?
 - Same output from a 90 % efficient buck: how many watts lost?
 - With θJA = 80 °C/W and T_J max 125 °C, what's the most an LDO may dissipate at 85 °C ambient? At 25 °C?
-- Why does the MONK series keep the 3.3 V rail on an LDO at all?
+- When is an LDO still the right choice for a 3.3 V rail?
 - Name two things you must lay out carefully around a buck that an LDO doesn't need.
 
 ## My notes
 
 
 ## Sources
-- MONK-STM32N6 - Scope and Differences v0.11: MN-45c (+3V3 budget), §10 (regulators, U4 buck 757 mA worst case).
-- MONK-STM32N6 `hardware/monk/parts/RECHECK.md` P-01 (TPS745 DRV θJA 80.3 °C/W, SBVS326A 6.4; 0.6 W at 85 °C
-  criterion, relaxed 2026-11-24) and `parts/P-01_ldo_3v3_results.md`.
-- MONK Series - Module Standard v0.2, Section 2.
-- MONK-STM32N6 - Layout Guide v0.11, Sections 3.1 and 3.2.
+- TI TPS745 SBVS326A 6.4 (θJA); TI TPS62850x SLUSEC8C 9.5 (buck layout).
 - Buck efficiency range: general practice, not checked against a source.

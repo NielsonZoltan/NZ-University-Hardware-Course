@@ -43,7 +43,7 @@ back = "Preheat/ramp, soak, reflow (above liquidus to peak), cool."
 [[card]]
 guid = "dqEIas3_3?"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "MONK module reflow rules (Module Standard 9)?"
+front = "Reflow rules for a castellated module?"
 back = "Reflowed twice (own build + onto carrier), peak 260 °C, SAC305. Buttons and oscillators allow 2 cycles, so no rework once on a carrier."
 
 [[card]]

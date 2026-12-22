@@ -23,7 +23,7 @@ back = "50 Ω ± 10 %, < 120 mm, clock matched to data within ±10 mm, no vias o
 [[card]]
 guid = "Ap]vSj4:zO"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Rev 1 XSPI length rules (ST DK MB1939)?"
+front = "Octal flash length rules on ST's STM32N6 dev kit (MB1939)?"
 back = "DQS, IO0–IO7 and CLK within 1.27 mm (50 mil) incl. package length; NCS within ±19 mm (750 mil) of CLK; 45–55 Ω."
 
 [[card]]
@@ -35,7 +35,7 @@ back = "90 Ω"
 [[card]]
 guid = "rV$6K}K$J~"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "N6 USB pair routing rules (Layout Guide 3.8)?"
+front = "USB high-speed pair routing rules?"
 back = "90 Ω differential, matched within the pair, few vias, solid GND, pairs ≥ 3× trace width apart and away from XSPI."
 
 [[card]]
@@ -47,5 +47,5 @@ back = "At the driver. Driver impedance + R ≈ Z0 absorbs the reflection when i
 [[card]]
 guid = "A;iuw(vQqF"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Why is R305 33 Ω on the N6 XSPI_CLK?"
+front = "Why put 33 Ω on the STM32N6's octal flash clock?"
 back = "DS14791 Table 93 note 3: the 200 MHz DTR timing figures assume 33 Ω on CLK."

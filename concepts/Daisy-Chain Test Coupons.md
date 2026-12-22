@@ -25,28 +25,25 @@ Ways to catch shorts too:
   chains** (e.g. by row and column parity: four chains). A bridge between neighbours then shows as continuity between
   two chains that should be isolated. Measure every chain-to-chain pair.
 - **Taps.** Test pads along a chain (e.g. one per row) shorten the search for where an open or short is.
-- **Andrew's resistor ladder** (BGA practice plan, 2026-11-25, for the BGA24 memory stand-in): put **binary-weighted
+- **Resistor ladder:** put **binary-weighted
   resistors** (R, 2R, 4R, ...) in the chain between ball groups. A bridge shorts out a particular set of resistors, so
-  the change in the end-to-end reading identifies **exactly where** the bridge is. (How it works: Claude's reading of
-  the idea, to confirm with Andrew.)
+  the change in the end-to-end reading identifies **exactly where** the bridge is. (Suggested, not yet tried.)
 
 ## Why it matters
 Proving the process (paste, stencil, placement, profile) on cheap dummies is far cheaper than finding a bad joint on a
-$26 MCU, and it gives numbers instead of a feeling.
+real MCU, and it gives numbers instead of a feeling.
 
 ## In our designs
-- **MN-03 (Landon 2026-11-13): BGA assembly in-house** (LumenPnP + oven). "Prove the BGA process first: daisy-chain
-  dummy BGAs at 0.8 mm (e.g. TopLine) to tune stencil, paste and profile, checked by continuity, and X-ray if it can be
-  reached." Open item O-13.
-- **Stand-ins in the NZ datasheet store** (Materials & Consumables): TopLine **BGA144T.8C-DC128D** (144 balls, 0.8 mm,
-  12 mm: the N6 stand-in), **BGA24T1.0C-DC057AD** (BGA24, 1.0 mm: the memory stand-in), BGA192T.8C-DC165D; Practical
-  Components / Amkor CABGA192 and CABGA36 dummies with their netlists. The Practical Components drawing says "do not
-  design to this image" and the vendor says confirm the netlist by your own test.
-- **Plan** (2026-11-25): first, the makers' dummies on their own eval boards (opens only). Later, our own coupon on a
-  JLC order: the real 12 mm N6 footprint with **4 interleaved chains (row/column parity) + row taps**; the BGA24 with
-  Andrew's resistor ladder; test pads; and a **second-reflow** test.
-- **Production test later** (O-17): boundary scan of the N6 balls to the castellations through a fixture, plus sample
-  X-ray.
+- **BGA assembly in-house** (LumenPnP + oven). Prove the process first: daisy-chain dummy BGAs to tune stencil, paste
+  and profile, checked by continuity, and by X-ray if one can be reached.
+- **Stand-ins:** TopLine **BGA144T.8C-DC128D** (144 balls, 0.8 mm, 12 mm: MCU stand-in), **BGA24T1.0C-DC057AD** (BGA24,
+  1.0 mm: memory stand-in), BGA192T.8C-DC165D; Practical Components / Amkor CABGA192 and CABGA36 dummies with their
+  netlists. The Practical Components drawing says "do not design to this image" and the vendor says confirm the
+  netlist by your own test.
+- **Plan:** first, the makers' dummies on their own eval boards (opens only). Later, our own coupon: a real MCU footprint
+  with **4 interleaved chains (row/column parity) + row taps**; the BGA24 with the resistor ladder; test pads; and a
+  **second-reflow** test.
+- **Production test later:** boundary scan of the MCU's balls to the module edge through a fixture, plus sample X-ray.
 
 ## Related
 - [[Solder Paste and Stencils]], [[Reflow Soldering and Profiles]], [[Moisture Sensitivity Level]]
@@ -65,8 +62,6 @@ $26 MCU, and it gives numbers instead of a feeling.
 
 
 ## Sources
-- MONK-STM32N6 - Scope and Differences v0.11: §1 Verdict (Assembly row), MN-03, O-13, O-17.
-- NZ Datasheets README (Materials & Consumables rows: TopLine and Practical Components dummies, netlists).
-- BGA practice plan agreed 2026-11-25 (Landon / Andrew; recorded in Claude's project memory, not yet in a repo doc).
+- TopLine and Practical Components drawings and netlists for the dummies.
 - Chain topology and short-detection reasoning: general practice and Claude's explanation, not checked against a
   source.

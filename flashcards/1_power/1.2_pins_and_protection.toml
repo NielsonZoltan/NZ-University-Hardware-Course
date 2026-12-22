@@ -14,13 +14,13 @@ guid = "eu-`o#*-4g"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "STM32N6 VDDIO3 at 1.8 V needs which two settings, and what's the danger?"
 back = "HSLV_VDDIO3 fuse (OTP124 bit 15) + PWR_SVMCR3.VDDIO3VRSEL = 1. Setting VRSEL with VDDIO3 at 3.3 V damages the device."
-extra = "RM0486 Rev 4 p.245 and p.395; MN-45."
+extra = "RM0486 Rev 4 p.245 and p.395."
 
 [[card]]
 guid = "wIsdFmZ$L2"  # permanent Anki ID: don't edit or copy
 priority = 3
 front = "STM32N6 OSC_IN input level?"
-back = "1.8 V only (VDDA18AON domain). The oscillator runs from +1V8_AON (MN-20)."
+back = "1.8 V only (VDDA18AON domain). Don't feed it from a 3.3 V oscillator."
 
 [[card]]
 guid = "A[%akW&xKd"  # permanent Anki ID: don't edit or copy
@@ -36,15 +36,15 @@ back = "Keeps the flash deselected while the MCU pins float in reset and boot."
 [[card]]
 guid = "CUpBKG`dKM"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "STM32N6 NRST external capacitance limit, and the cap used?"
-back = "≤ 10 nF total (module + carrier + probe); the module uses 2.2 nF (MN-30, DS14791 Table 72)."
+front = "STM32N6 NRST external capacitance limit, and a safe cap?"
+back = "≤ 10 nF total, including anything plugged in; about 2.2 nF is safe (DS14791 Table 72)."
 extra = "Above it, internal resets may not pull NRST low enough and the flash RESET# misses them."
 
 [[card]]
 guid = "f(W,3LbWh9"  # permanent Anki ID: don't edit or copy
 priority = 3
-front = "Rev 1 flash RESET#: how is it driven from NRST?"
-back = "Through a Schottky (D301 BAT54HT1G, cathode to NRST) with a 10 k pull-up (R303). NRST can pull RESET# low; the flash side can't pull NRST."
+front = "How can NRST reset an external flash without the flash side pulling NRST?"
+back = "Through a Schottky (cathode to NRST) with a 10 k pull-up on RESET#. NRST can pull RESET# low; the flash side can't pull NRST."
 
 [[card]]
 guid = "iZ6+t%-VbM"  # permanent Anki ID: don't edit or copy
@@ -55,7 +55,7 @@ back = "Lower forward drop (about 0.3 V at low current), so RESET# low = NRST lo
 guid = "LW=-CbYZf>"  # permanent Anki ID: don't edit or copy
 front = "Where do ESD protection parts (TVS) belong, and what can they harm?"
 back = "Right at connectors and anything a person or cable can touch, before the trace reaches the chip. Their capacitance loads fast and ADC lines, so pick low-capacitance ones there."
-extra = "MONK modules: TVS on the debug header and VIN only; the carrier protects its own connectors."
+extra = "On a module: TVS on the debug header and supply input only; the carrier protects its own connectors."
 
 [[card]]
 guid = "to&(M$:7#N"  # permanent Anki ID: don't edit or copy
