@@ -22,7 +22,7 @@ An NZ University course. Two halves that link to each other, plus flashcards:
 ## Getting started
 1. Clone it with its tools submodule:
    `git clone --recurse-submodules https://github.com/NielsonZoltan/NZ-University-Hardware-Course.git`
-   (to keep your own notes and progress on GitHub, fork it first and clone your fork).
+   (to keep your own notes on GitHub, fork it first and clone your fork).
 2. Open the folder in [Obsidian](https://obsidian.md) (free) with *Open folder as vault*, and start at the
    Hardware - Map note. `[[Links]]` jump between notes; a grey link is a note not written yet. It's all plain markdown,
    so GitHub and any editor can read it too.
@@ -30,8 +30,8 @@ An NZ University course. Two halves that link to each other, plus flashcards:
 
 ## Learn with the AI teacher
 Open the course in [Claude Code](https://claude.com/claude-code) and ask it to teach or test you. It starts with the
-tests, so you skip what you can already do. Your progress goes in [`my-notes/`](my-notes/), never in the
-course files, so pulling course updates doesn't conflict.
+tests, so you skip what you can already do. Your progress stays in one private file on your computer,
+`~/NZ-University/Progress.md`, shared by every course. Notes you choose to write go in [`my-notes/`](my-notes/).
 
 ## Writing notes
 - New concept: copy `_templates/Concept.md` (Obsidian: *Insert template*) into `concepts/`.
